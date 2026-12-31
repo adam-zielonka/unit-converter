@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Web: a number can be typed right after the page has loaded on a slow connection too; the page no longer has to be clicked first.
+
 ## 2.0.0-beta.1 - 2026-12-31
 
 Version 2 is a rewrite: a new engine, a new interface and a web version.
