@@ -7,8 +7,9 @@ import pro.adamzielonka.converter.core.model.ConverterFileError
 import pro.adamzielonka.converter.core.model.ConverterIssue
 
 /**
- * Every text of the interface. To add a language, implement this interface
- * and list the new object in [Strings.ALL].
+ * Every text of the interface. To add a language, implement this interface, list the new object
+ * in [Strings.ALL] and add `converters/translations/<code>.json` with the names of the built-in
+ * converters and units; `docs/translating.md` has the details.
  */
 interface Strings {
     val languageCode: String
@@ -144,7 +145,25 @@ interface Strings {
     fun fileError(error: ConverterFileError): String
 
     companion object {
-        val ALL: List<Strings> = listOf(EnglishStrings, PolishStrings)
+        /** In the order of the language list: by the language's own name, Latin script first. */
+        val ALL: List<Strings> = listOf(
+            CzechStrings,
+            GermanStrings,
+            EnglishStrings,
+            SpanishStrings,
+            FrenchStrings,
+            ItalianStrings,
+            DutchStrings,
+            PolishStrings,
+            PortugueseStrings,
+            SlovakStrings,
+            SwedishStrings,
+            TurkishStrings,
+            UkrainianStrings,
+            JapaneseStrings,
+            ChineseStrings,
+            KoreanStrings,
+        )
 
         /** The strings for [languageCode], English when the language is not translated. */
         fun forLanguage(languageCode: String): Strings = ALL.firstOrNull { it.languageCode == languageCode } ?: EnglishStrings

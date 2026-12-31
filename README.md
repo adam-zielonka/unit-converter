@@ -18,11 +18,12 @@ Exact unit conversions with converters you can edit. One app for Android and for
 ## What it does
 
 - **Exact results.** Numbers are fractions of arbitrary size, not floating point: 1 ft is 12 in, not 12.000000000000002. A result is rounded only for display, and then it is marked with `≈`.
-- **16 converters, 193 units**: length, area, volume, mass, temperature, speed, time, data, data transfer rate, power, energy, pressure, force, angle, frequency and fuel consumption. In English and Polish.
+- **16 converters, 193 units**: length, area, volume, mass, temperature, speed, time, data, data transfer rate, power, energy, pressure, force, angle, frequency and fuel consumption.
+- **16 languages**: Czech, German, English, Spanish, French, Italian, Dutch, Polish, Portuguese, Slovak, Swedish, Turkish, Ukrainian, Japanese, Simplified Chinese and Korean, for the interface and for every unit name. See [Translating](docs/translating.md).
 - **Your own converters.** Add a unit by its factor ("1 ft in m: 0.3048") or by a formula as you would write it (`°C = (°F - 32) * 5/9`). The app checks it while you type. Converters are plain [JSON files](docs/converter-format.md) that can be exported and imported.
 - **Type on either side**, see the value in every unit at once, search units, copy results, use a hardware keyboard.
 - **Light and dark themes**, wallpaper colors on Android 12 and newer, layouts from phones to desktop browsers.
-- **Private.** No permissions, no network access, no accounts. Everything stays on the device.
+- **Private.** No accounts, nothing leaves the device. The Android app has no permissions and no network access; the web version loads only its own files, except that characters its font lacks (Japanese, Chinese, Korean, emoji) are fetched from Google Fonts when first shown.
 
 ## Install
 

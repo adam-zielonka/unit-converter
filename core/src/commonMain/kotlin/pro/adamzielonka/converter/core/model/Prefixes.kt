@@ -1,5 +1,6 @@
 package pro.adamzielonka.converter.core.model
 
+import pro.adamzielonka.converter.core.catalog.CatalogTranslations
 import pro.adamzielonka.converter.core.math.Rational
 
 /** A prefix that can be referenced in a converter file by its symbol alone. */
@@ -17,10 +18,14 @@ object Prefixes {
     const val MICRO = "µ"
 
     private fun si(symbol: String, en: String, pl: String, exponent: Int) =
-        StandardPrefix(symbol, LocalizedText.of("en" to en, "pl" to pl), 10, exponent)
+        StandardPrefix(symbol, name(symbol, en, pl), 10, exponent)
 
     private fun binary(symbol: String, en: String, pl: String, exponent: Int) =
-        StandardPrefix(symbol, LocalizedText.of("en" to en, "pl" to pl), 2, exponent)
+        StandardPrefix(symbol, name(symbol, en, pl), 2, exponent)
+
+    /** English and Polish are written here; the other languages come from `converters/translations`. */
+    private fun name(symbol: String, en: String, pl: String) =
+        LocalizedText(linkedMapOf("en" to en, "pl" to pl) + CatalogTranslations.prefixNames(symbol))
 
     /** SI prefixes, largest first. */
     val SI: List<StandardPrefix> = listOf(

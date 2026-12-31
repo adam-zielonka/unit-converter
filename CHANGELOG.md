@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2.0.0-beta.2 - 2026-12-31
 
+- Fourteen more languages: Czech, German, Spanish, French, Italian, Dutch, Portuguese, Slovak, Swedish, Turkish, Ukrainian, Japanese, Simplified Chinese and Korean. The interface and the names of all 193 built-in units are translated; the language follows the system and can be changed in the settings. These translations were made with the help of an AI model, see [Translating](docs/translating.md) for how to correct them.
+- A converter file can give a standard prefix another name on one unit (`{"symbol": "k", "name": {"es": "kiló"}}`), for languages where prefix + name is not the right word.
 - Web: a number can be typed right after the page has loaded on a slow connection too; the page no longer has to be clicked first.
 
 ## 2.0.0-beta.1 - 2026-12-31

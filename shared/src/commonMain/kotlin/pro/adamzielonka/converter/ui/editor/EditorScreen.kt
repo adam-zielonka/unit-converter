@@ -298,7 +298,7 @@ private fun UnitCard(unit: UnitDefinition, base: String?, language: String, stri
             }
             Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
                 Text(
-                    unit.name.get(language).replace("{prefix}", "").replaceFirstChar { it.uppercase() }.ifEmpty { strings.unnamed },
+                    unit.name.map { _, text -> text.replace("{prefix}", "") }.label(language).ifEmpty { strings.unnamed },
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -342,7 +342,7 @@ private fun UnitDropdown(
     onSelect: (ConverterUnit) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
-    fun describe(unit: ConverterUnit) = "${unit.name.get(language).replaceFirstChar { it.uppercase() }} (${unit.symbol})"
+    fun describe(unit: ConverterUnit) = "${unit.name.label(language)} (${unit.symbol})"
     Box {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.DropdownList) { open = true }.padding(horizontal = 20.dp, vertical = 14.dp).testTag(tag),

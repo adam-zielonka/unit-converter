@@ -114,6 +114,13 @@ Their names are built in, in every language of the app. A prefix of your own is 
 The name of a prefixed unit is the name of the unit with the prefix name in place of `{prefix}`,
 or in front of the name when there is no placeholder: `square {prefix}meter` gives *square kilometer*.
 
+An object with the symbol of a standard prefix and no `factor` keeps the standard factor and only
+renames the prefix on this unit, in the languages it lists. Spanish needs it for *kilómetro*:
+
+```json
+{ "symbol": "m", "name": { "en": "meter", "es": "metro" }, "prefixes": [{ "symbol": "k", "name": { "es": "kiló" } }] }
+```
+
 ## Texts
 
 A text is either a string, or an object with a text for each language code:

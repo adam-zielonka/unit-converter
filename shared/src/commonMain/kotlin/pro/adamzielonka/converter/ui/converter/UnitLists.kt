@@ -162,7 +162,7 @@ private fun UnitRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val name = unit.name.get(language).replaceFirstChar { it.uppercase() }
+    val name = unit.name.label(language)
     val content = if (selected) colors.onSecondaryContainer else colors.onSurface
     Row(
         modifier

@@ -123,7 +123,7 @@ private class ConverterResolver(private val definition: ConverterDefinition) {
 
         for (prefix in unit.prefixes) {
             val standard = Prefixes.find(prefix.symbol)
-            val prefixSymbol = if (prefix.isStandardReference) Prefixes.normalize(prefix.symbol) else prefix.symbol
+            val prefixSymbol = if (prefix.isStandard) Prefixes.normalize(prefix.symbol) else prefix.symbol
             val factor: Rational? = when {
                 prefix.factor != null -> constant(prefix.factor) {
                     ConverterIssue.InvalidPrefixFactor(symbol, prefix.symbol, it)
@@ -135,7 +135,7 @@ private class ConverterResolver(private val definition: ConverterDefinition) {
                 }
             }
             if (factor == null) continue
-            val prefixName = prefix.name ?: standard?.name ?: LocalizedText.EMPTY
+            val prefixName = prefixName(prefix.name, standard?.name)
             val name = unit.name.map { language, text -> withPrefix(text, prefixName.get(language)) }
             // A prefixed unit is `factor` plain units, so its value is scaled before the unit's own relation.
             val scaled = Mobius.of(toBase.a * factor, toBase.b, toBase.c * factor, toBase.d)
@@ -169,6 +169,16 @@ private class ConverterResolver(private val definition: ConverterDefinition) {
     } catch (exception: FormulaException) {
         issues += issue(exception.error)
         null
+    }
+
+    /**
+     * The name of a prefix on one unit. A prefix object may rename a standard prefix in some
+     * languages only; the other languages keep the standard name.
+     */
+    private fun prefixName(own: LocalizedText?, standard: LocalizedText?): LocalizedText = when {
+        own == null -> standard ?: LocalizedText.EMPTY
+        standard == null || LocalizedText.UNSPECIFIED in own.values -> own
+        else -> LocalizedText(standard.values + own.values)
     }
 
     private fun withPrefix(name: String, prefixName: String): String =

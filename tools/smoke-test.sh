@@ -130,7 +130,7 @@ screen start
 # The result is grouped as "1 000" with a no-break space, which the dump may write as an entity.
 thousand='1[^"]{0,6}000'
 tap '1'
-tap 'Select unit: mile'
+tap 'Select unit: Mile'
 expect 'Select unit'
 screen units
 tap 'Meter'

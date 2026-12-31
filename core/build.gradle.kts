@@ -56,6 +56,13 @@ val embedBuiltInConverters by tasks.registering(EmbedJsonTask::class) {
     outputDir = layout.buildDirectory.dir("generated/converters/kotlin")
 }
 
+val embedBuiltInTranslations by tasks.registering(EmbedJsonTask::class) {
+    inputDir = rootProject.layout.projectDirectory.dir("converters/translations")
+    packageName = "pro.adamzielonka.converter.core.catalog"
+    objectName = "BuiltInTranslationFiles"
+    outputDir = layout.buildDirectory.dir("generated/translations/kotlin")
+}
+
 val embedLegacyConverters by tasks.registering(EmbedJsonTask::class) {
     inputDir = rootProject.layout.projectDirectory.dir("legacy/v1-converters")
     packageName = "pro.adamzielonka.converter.core.legacy"
@@ -78,6 +85,7 @@ kotlin {
     sourceSets {
         commonMain {
             kotlin.srcDir(embedBuiltInConverters.map { it.outputDir })
+            kotlin.srcDir(embedBuiltInTranslations.map { it.outputDir })
             kotlin.srcDir(embedLegacyConverters.map { it.outputDir })
             dependencies {
                 implementation(libs.bignum)

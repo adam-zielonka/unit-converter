@@ -1,0 +1,233 @@
+{
+  "language": "nl",
+  "prefixes": {
+    "Q": "quetta",
+    "R": "ronna",
+    "Y": "yotta",
+    "Z": "zetta",
+    "E": "exa",
+    "P": "peta",
+    "T": "tera",
+    "G": "giga",
+    "M": "mega",
+    "k": "kilo",
+    "h": "hecto",
+    "da": "deca",
+    "d": "deci",
+    "c": "centi",
+    "m": "milli",
+    "µ": "micro",
+    "n": "nano",
+    "p": "pico",
+    "f": "femto",
+    "a": "atto",
+    "z": "zepto",
+    "y": "yocto",
+    "r": "ronto",
+    "q": "quecto",
+    "Yi": "yobi",
+    "Zi": "zebi",
+    "Ei": "exbi",
+    "Pi": "pebi",
+    "Ti": "tebi",
+    "Gi": "gibi",
+    "Mi": "mebi",
+    "Ki": "kibi"
+  },
+  "converters": {
+    "length": {
+      "name": "Lengte",
+      "units": {
+        "m": "meter",
+        "mi": "mijl",
+        "yd": "yard",
+        "ft": "voet",
+        "in": "inch",
+        "nmi": "zeemijl",
+        "au": "astronomische eenheid",
+        "ly": "lichtjaar"
+      }
+    },
+    "area": {
+      "name": "Oppervlakte",
+      "units": {
+        "m²": "vierkante {prefix}meter",
+        "ha": "hectare",
+        "a": "are",
+        "mi²": "vierkante mijl",
+        "ac": "acre",
+        "yd²": "vierkante yard",
+        "ft²": "vierkante voet",
+        "in²": "vierkante inch",
+        "nmi²": "vierkante zeemijl"
+      }
+    },
+    "volume": {
+      "name": "Volume",
+      "units": {
+        "m³": "kubieke {prefix}meter",
+        "l": "liter",
+        "gal (US)": "Amerikaanse gallon",
+        "qt (US)": "Amerikaanse quart",
+        "pt (US)": "Amerikaanse pint",
+        "cup (US)": "Amerikaanse cup",
+        "fl oz (US)": "Amerikaanse fluid ounce",
+        "tbsp (US)": "Amerikaanse eetlepel",
+        "tsp (US)": "Amerikaanse theelepel",
+        "gal (UK)": "Britse gallon",
+        "pt (UK)": "Britse pint",
+        "fl oz (UK)": "Britse fluid ounce",
+        "bbl": "vat (aardolie)",
+        "yd³": "kubieke yard",
+        "ft³": "kubieke voet",
+        "in³": "kubieke inch"
+      }
+    },
+    "mass": {
+      "name": "Massa",
+      "units": {
+        "g": "gram",
+        "t": "ton",
+        "lb": "pond",
+        "oz": "ounce",
+        "st": "stone",
+        "gr": "grein",
+        "oz t": "troy ounce",
+        "ct": "karaat",
+        "ton (US)": "Amerikaanse ton (short ton)",
+        "ton (UK)": "Britse ton (long ton)"
+      }
+    },
+    "temperature": {
+      "name": "Temperatuur",
+      "units": {
+        "°C": "graad Celsius",
+        "°F": "graad Fahrenheit",
+        "K": "kelvin",
+        "°R": "graad Rankine",
+        "°Ré": "graad Réaumur",
+        "°N": "graad Newton",
+        "°Rø": "graad Rømer",
+        "°De": "graad Delisle"
+      }
+    },
+    "speed": {
+      "name": "Snelheid",
+      "units": {
+        "m/s": "meter per seconde",
+        "km/h": "kilometer per uur",
+        "mph": "mijl per uur",
+        "kn": "knoop",
+        "ft/s": "voet per seconde",
+        "in/s": "inch per seconde",
+        "m/h": "meter per uur",
+        "Ma": "mach (ISA, zeeniveau)",
+        "c": "lichtsnelheid"
+      }
+    },
+    "time": {
+      "name": "Tijd",
+      "units": {
+        "s": "seconde",
+        "min": "minuut",
+        "h": "uur",
+        "d": "dag",
+        "wk": "week",
+        "mo": "maand (gemiddeld)",
+        "y": "jaar (365 dagen)",
+        "y (avg)": "jaar (gemiddeld)"
+      }
+    },
+    "data": {
+      "name": "Gegevensgrootte",
+      "units": {
+        "b": "bit",
+        "B": "byte"
+      }
+    },
+    "data-rate": {
+      "name": "Overdrachtssnelheid",
+      "units": {
+        "bit/s": "bit per seconde",
+        "B/s": "byte per seconde"
+      }
+    },
+    "power": {
+      "name": "Vermogen",
+      "units": {
+        "W": "watt",
+        "hp(M)": "paardenkracht (pk)",
+        "hp(I)": "Britse paardenkracht (hp)",
+        "hp(E)": "elektrische paardenkracht",
+        "hp(S)": "ketelpaardenkracht",
+        "BTU/h": "BTU per uur",
+        "ft·lbf/s": "voet-pondkracht per seconde"
+      }
+    },
+    "energy": {
+      "name": "Energie",
+      "units": {
+        "J": "joule",
+        "Wh": "wattuur",
+        "cal": "calorie",
+        "BTU": "British thermal unit (IT)",
+        "eV": { "name": "elektronvolt", "prefixes": { "k": "kilo-", "M": "mega-", "G": "giga-" } },
+        "ft·lbf": "voet-pondkracht",
+        "erg": "erg"
+      }
+    },
+    "pressure": {
+      "name": "Druk",
+      "units": {
+        "Pa": "pascal",
+        "bar": "bar",
+        "atm": "standaardatmosfeer",
+        "at": "technische atmosfeer",
+        "psi": "pond per vierkante inch",
+        "Torr": "torr",
+        "mmHg": "millimeter kwik",
+        "inHg": "inch kwik",
+        "mmH2O": "millimeter waterkolom"
+      }
+    },
+    "force": {
+      "name": "Kracht",
+      "units": {
+        "N": "newton",
+        "kgf": "kilogramkracht",
+        "lbf": "pondkracht",
+        "pdl": "poundal",
+        "dyn": "dyne"
+      }
+    },
+    "angle": {
+      "name": "Hoek",
+      "units": {
+        "°": "graad",
+        "rad": "radiaal",
+        "gon": "gon",
+        "arcmin": "boogminuut",
+        "arcsec": "boogseconde",
+        "turn": "omwenteling"
+      }
+    },
+    "frequency": {
+      "name": "Frequentie",
+      "units": {
+        "Hz": "hertz",
+        "rpm": "omwenteling per minuut",
+        "rad/s": "radiaal per seconde",
+        "°/s": "graad per seconde"
+      }
+    },
+    "fuel": {
+      "name": "Brandstofverbruik",
+      "units": {
+        "l/100km": "liter per 100 kilometer",
+        "km/l": "kilometer per liter",
+        "mpg (US)": "mijl per Amerikaanse gallon",
+        "mpg (UK)": "mijl per Britse gallon"
+      }
+    }
+  }
+}
