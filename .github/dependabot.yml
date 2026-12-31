@@ -8,3 +8,18 @@ updates:
       time: "12:00"
       timezone: Europe/Warsaw
     open-pull-requests-limit: 5
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: friday
+      time: "12:00"
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 5
+    groups:
+      # These are released together and must be updated together.
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin*"
+          - "org.jetbrains.compose*"
+          - "org.jetbrains.androidx*"

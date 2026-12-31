@@ -1,0 +1,19 @@
+{
+  "format": 2,
+  "name": { "en": "Speed", "pl": "Prędkość" },
+  "icon": "speed",
+  "base": "m/s",
+  "defaults": ["km/h", "mph"],
+  "order": ["km/h", "m/s", "mph", "kn", "ft/s", "in/s", "km/s", "cm/s", "m/h", "cm/h"],
+  "units": [
+    { "symbol": "m/s", "name": { "en": "meter per second", "pl": "metr na sekundę" }, "prefixes": ["k", "c"] },
+    { "symbol": "km/h", "name": { "en": "kilometer per hour", "pl": "kilometr na godzinę" }, "factor": "1000 / 3600" },
+    { "symbol": "mph", "name": { "en": "mile per hour", "pl": "mila na godzinę" }, "factor": "1609.344 / 3600" },
+    { "symbol": "kn", "name": { "en": "knot", "pl": "węzeł" }, "factor": "1852 / 3600" },
+    { "symbol": "ft/s", "name": { "en": "foot per second", "pl": "stopa na sekundę" }, "factor": 0.3048 },
+    { "symbol": "in/s", "name": { "en": "inch per second", "pl": "cal na sekundę" }, "factor": 0.0254 },
+    { "symbol": "m/h", "name": { "en": "meter per hour", "pl": "metr na godzinę" }, "factor": "1 / 3600", "prefixes": ["c"] },
+    { "symbol": "Ma", "name": { "en": "Mach (ISA, sea level)", "pl": "Mach (ISA, poziom morza)" }, "factor": 340.294 },
+    { "symbol": "c", "name": { "en": "speed of light", "pl": "prędkość światła" }, "factor": 299792458 }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "name": { "en": "Power", "pl": "Moc" },
+  "icon": "power",
+  "base": "W",
+  "defaults": ["kW", "hp(M)"],
+  "order": ["mW", "W", "kW", "MW", "GW"],
+  "units": [
+    { "symbol": "W", "name": { "en": "watt", "pl": "wat" }, "prefixes": ["m", "k", "M", "G"] },
+    { "symbol": "hp(M)", "name": { "en": "metric horsepower (PS)", "pl": "koń mechaniczny (KM)" }, "factor": "75 * 9.80665" },
+    {
+      "symbol": "hp(I)",
+      "name": { "en": "mechanical horsepower", "pl": "koń parowy brytyjski (HP)" },
+      "factor": "550 * 0.3048 * 0.45359237 * 9.80665"
+    },
+    { "symbol": "hp(E)", "name": { "en": "electrical horsepower", "pl": "koń parowy elektryczny" }, "factor": 746 },
+    { "symbol": "hp(S)", "name": { "en": "boiler horsepower", "pl": "koń parowy kotłowy" }, "factor": 9809.5 },
+    { "symbol": "BTU/h", "name": { "en": "BTU per hour", "pl": "BTU na godzinę" }, "factor": "1055.05585262 / 3600" },
+    {
+      "symbol": "ft·lbf/s",
+      "name": { "en": "foot-pound force per second", "pl": "stopofunt-siła na sekundę" },
+      "factor": "0.3048 * 0.45359237 * 9.80665"
+    }
+  ]
+}

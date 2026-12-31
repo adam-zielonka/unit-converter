@@ -1,19 +1,9 @@
 *.iml
 .gradle
-/local.properties
-/.idea/workspace.xml
-/.idea/libraries
-/.idea/caches
+.kotlin
+.idea
+**/build/
+local.properties
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-
-# output
-*.apk
-*.aab
-output.json
-/dist/
-*.jks
-*.keystore
-*.p12
+captures
+node_modules/

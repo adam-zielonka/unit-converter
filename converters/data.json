@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "name": { "en": "Data size", "pl": "Rozmiar danych" },
+  "icon": "data",
+  "base": "B",
+  "defaults": ["GB", "GiB"],
+  "units": [
+    { "symbol": "b", "name": { "en": "bit", "pl": "bit" }, "factor": "1 / 8", "prefixes": ["k", "M", "G", "T"] },
+    {
+      "symbol": "B",
+      "name": { "en": "byte", "pl": "bajt" },
+      "prefixes": ["k", "M", "G", "T", "P", "Ki", "Mi", "Gi", "Ti", "Pi"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "name": { "en": "Angle", "pl": "Kąt" },
+  "icon": "angle",
+  "base": "rad",
+  "defaults": ["°", "rad"],
+  "units": [
+    { "symbol": "°", "name": { "en": "degree", "pl": "stopień" }, "factor": "pi / 180" },
+    { "symbol": "rad", "name": { "en": "radian", "pl": "radian" }, "prefixes": ["m"] },
+    { "symbol": "gon", "name": { "en": "gradian", "pl": "grad" }, "factor": "pi / 200" },
+    { "symbol": "arcmin", "name": { "en": "arcminute", "pl": "minuta kątowa" }, "factor": "pi / 180 / 60" },
+    { "symbol": "arcsec", "name": { "en": "arcsecond", "pl": "sekunda kątowa" }, "factor": "pi / 180 / 3600" },
+    { "symbol": "turn", "name": { "en": "turn", "pl": "obrót" }, "factor": "2 * pi" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": { "en": "Time", "pl": "Czas" },
+  "icon": "time",
+  "base": "s",
+  "defaults": ["h", "min"],
+  "order": ["ns", "µs", "ms", "s"],
+  "units": [
+    { "symbol": "s", "name": { "en": "second", "pl": "sekunda" }, "prefixes": ["m", "µ", "n"] },
+    { "symbol": "min", "name": { "en": "minute", "pl": "minuta" }, "factor": 60 },
+    { "symbol": "h", "name": { "en": "hour", "pl": "godzina" }, "factor": 3600 },
+    { "symbol": "d", "name": { "en": "day", "pl": "dzień" }, "factor": 86400 },
+    { "symbol": "wk", "name": { "en": "week", "pl": "tydzień" }, "factor": "7 * 86400" },
+    { "symbol": "mo", "name": { "en": "month (average)", "pl": "miesiąc (średni)" }, "factor": "365.2425 * 86400 / 12" },
+    { "symbol": "y", "name": { "en": "year (365 days)", "pl": "rok (365 dni)" }, "factor": "365 * 86400" },
+    { "symbol": "y (avg)", "name": { "en": "year (average)", "pl": "rok (średni)" }, "factor": "365.2425 * 86400" }
+  ]
+}

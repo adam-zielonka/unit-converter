@@ -1,0 +1,17 @@
+{
+  "format": 2,
+  "name": { "en": "Temperature", "pl": "Temperatura" },
+  "icon": "temperature",
+  "base": "°C",
+  "defaults": ["°C", "°F"],
+  "units": [
+    { "symbol": "°C", "name": { "en": "degree Celsius", "pl": "stopień Celsjusza" } },
+    { "symbol": "°F", "name": { "en": "degree Fahrenheit", "pl": "stopień Fahrenheita" }, "formula": "°C = (°F - 32) * 5/9" },
+    { "symbol": "K", "name": { "en": "kelvin", "pl": "kelwin" }, "formula": "°C = K - 273.15" },
+    { "symbol": "°R", "name": { "en": "degree Rankine", "pl": "stopień Rankine'a" }, "formula": "°C = (°R - 491.67) * 5/9" },
+    { "symbol": "°Ré", "name": { "en": "degree Réaumur", "pl": "stopień Réaumura" }, "formula": "°C = °Ré * 5/4" },
+    { "symbol": "°N", "name": { "en": "degree Newton", "pl": "stopień Newtona" }, "formula": "°C = °N * 100/33" },
+    { "symbol": "°Rø", "name": { "en": "degree Rømer", "pl": "stopień Rømera" }, "formula": "°C = (°Rø - 7.5) * 40/21" },
+    { "symbol": "°De", "name": { "en": "degree Delisle", "pl": "stopień Delisle'a" }, "formula": "°C = 100 - °De * 2/3" }
+  ]
+}

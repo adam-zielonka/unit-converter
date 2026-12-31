@@ -1,37 +1,88 @@
-# [![](./img/readme-icon.png)](https://play.google.com/store/apps/details?id=pro.adamzielonka.converter&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1) Unit Converter
+# ![](./img/readme-icon.png) Unit Converter
 
-## Table of contents
+Exact unit conversions with converters you can edit. One app for Android and for the browser.
 
-- [Project structure](#project-structure)
-- [Build and releases](#build-and-releases)
-- [Measure File Format](#measure-file-format)
-  - [Properties](#properties)
-  - [Equations](#equations)
-- [Screens](#screens)
-- [License](#license)
+**[Open the web app](https://adam-zielonka.github.io/unit-converter/)** ·
+**[Download for Android](https://github.com/adam-zielonka/unit-converter/releases)** ·
+[Changelog](CHANGELOG.md)
+
+<p>
+  <img src="./img/readme/converter.png" alt="Converting kilometers to miles" width="24%">
+  <img src="./img/readme/units.png" alt="List of units with search" width="24%">
+  <img src="./img/readme/dark.png" alt="Temperature converter in the dark theme" width="24%">
+  <img src="./img/readme/editor.png" alt="Editing a unit with a formula" width="24%">
+</p>
+
+![The wide layout: converters, the conversion and the value in every unit](./img/readme/desktop.png)
+
+## What it does
+
+- **Exact results.** Numbers are fractions of arbitrary size, not floating point: 1 ft is 12 in, not 12.000000000000002. A result is rounded only for display, and then it is marked with `≈`.
+- **16 converters, 193 units**: length, area, volume, mass, temperature, speed, time, data, data transfer rate, power, energy, pressure, force, angle, frequency and fuel consumption. In English and Polish.
+- **Your own converters.** Add a unit by its factor ("1 ft in m: 0.3048") or by a formula as you would write it (`°C = (°F - 32) * 5/9`). The app checks it while you type. Converters are plain [JSON files](docs/converter-format.md) that can be exported and imported.
+- **Type on either side**, see the value in every unit at once, search units, copy results, use a hardware keyboard.
+- **Light and dark themes**, wallpaper colors on Android 12 and newer, layouts from phones to desktop browsers.
+- **Private.** No permissions, no network access, no accounts. Everything stays on the device.
+
+## Install
+
+- **Browser:** https://adam-zielonka.github.io/unit-converter/ (needs WebAssembly GC: a browser from 2024 or newer).
+- **Android 7.0 or newer:** download the APK from [GitHub Releases](https://github.com/adam-zielonka/unit-converter/releases) and verify it with the attached `SHA256SUMS`.
+
+Version 2 updates version 1.1.28 from GitHub Releases in place and carries its settings and your own
+converters over. An older installation from Google Play was signed with a different key: export your
+converters there, uninstall it, then install version 2 and import them.
 
 ## Project structure
 
-- `app` - contain base code
-- `file` - android library for internal/external file operations
-- `items` - android library that contain ItemsView
-- `java` - java library that contain supporting code
-- `verification` - java library that support code to make interface to verify objects
+| Path | Contents |
+|---|---|
+| [`core`](core) | The engine, without any interface: exact arithmetic, the expression parser, the converter model and file format, number formatting, import from version 1. Kotlin Multiplatform (JVM, WebAssembly). |
+| [`shared`](shared) | The interface in Compose Multiplatform, the application state and what differs per platform (storage, files, system colors). |
+| [`androidApp`](androidApp) | The Android application: an activity, the launcher icon and the reader of version 1 data. |
+| [`webApp`](webApp) | The web application: the page that hosts the WebAssembly build. |
+| [`converters`](converters) | The built-in converters, in the same format as user files. They are embedded at build time. |
+| [`legacy/v1-converters`](legacy/v1-converters) | The converters of version 1, kept as test data for the import. |
+| [`docs`](docs) | The [converter file format](docs/converter-format.md) and the [audit of version 1](docs/audit-v1.md). |
+| [`tools`](tools) | Generators for the icons and color palettes, and the device smoke test. |
 
-## Build and releases
+To add or correct a built-in unit, edit the file in `converters/` and add its reference value to
+`CatalogReferenceTest`; a test fails for every unit without one.
 
-Download the installable APK from [GitHub Releases](https://github.com/adam-zielonka/unit-converter/releases/latest).
-Releases use a dedicated signing key. Updating an older Google Play installation may require uninstalling it first; export custom converters before uninstalling.
+## Build
 
-The Android CI workflow builds a debug APK and runs unit tests for pushes to `main`, pull requests, and manual runs. Download the APK from the workflow's `unit-converter-debug` artifact.
-
-Local builds require JDK 11, Android SDK Platform 28, and Build Tools 30.0.3:
+Requirements: JDK 21 and the Android SDK (Platform 37.1, Build Tools 37.0.0) with `ANDROID_HOME` set
+or `sdk.dir` in `local.properties`. Gradle comes with the wrapper.
 
 ```sh
-./gradlew :app:assembleNoPrefixDebug :app:testNoPrefixDebugUnitTest
+# Every test: the engine on JVM and WebAssembly, the interface on JVM
+./gradlew :core:jvmTest :core:wasmJsNodeTest :shared:jvmTest
+
+# Android: debug APK in androidApp/build/outputs/apk/debug
+./gradlew :androidApp:assembleDebug
+
+# Web: development server with live reload
+./gradlew :webApp:wasmJsBrowserDevelopmentRun
+
+# Web: static site in webApp/build/dist/wasmJs/productionExecutable
+./gradlew :webApp:wasmJsBrowserDistribution
 ```
 
-To publish a release, update `versionMajor`, `versionMinor`, and `versionPatch` in `app/build.gradle`, commit to `main`, and push a matching tag (for example, `v1.1.28`). CI checks that the tag matches the APK version, verifies its signature, and publishes the signed APK and `SHA256SUMS` to GitHub Releases after a successful build.
+The interface tests draw with Skia and need `libGL` (`apt install libgl1`) even without a display.
+
+`tools/smoke-test.sh <directory with an APK>` installs the app on a connected device or emulator
+and checks a conversion end to end. CI runs it on Android 7.0 and Android 15.
+
+## Releases
+
+The version is `app.version` in [`gradle.properties`](gradle.properties), for example `2.0.0`, `2.0.0-beta.2` or `2.0.0-rc.1`.
+To publish it:
+
+1. Set `app.version` and add a section for it to [`CHANGELOG.md`](CHANGELOG.md).
+2. Merge to `main`. CI publishes the web app to GitHub Pages.
+3. Push the tag `v<version>`. CI builds the signed APK, checks that the tag matches the version and that the
+   APK carries the release signature, runs the smoke test (including an update from 1.1.28) and creates the
+   GitHub Release with the APK, `SHA256SUMS` and the changelog section. A version with a suffix is published as a pre-release.
 
 Release builds use these repository Actions secrets:
 
@@ -40,148 +91,15 @@ Release builds use these repository Actions secrets:
 - `ANDROID_KEY_ALIAS`: signing key alias.
 - `ANDROID_KEY_PASSWORD`: signing key password.
 
-Keep a secure backup of the keystore and passwords. Reuse the same key for future releases so Android can install updates. Signing secrets are only used for tag builds; pull request builds do not need them.
+Keep a secure backup of the keystore and passwords. Reuse the same key for future releases so Android can
+install updates. Signing secrets are only used for tag builds; other builds sign with the debug key.
 
-## Measure File Format
+## Credits
 
-To add custom measures you can use editor build in app or you can prepare the json file:
-
-``` json
-{
-  "name": {
-    "en": "Area",
-    "pl": "Powierzchnia"
-  },
-  "version": 1,
-  "author": [
-    "root"
-  ],
-  "global": "en",
-  "units": [
-    {
-      "symbol": "m²",
-      "descriptionPrefix": {
-        "en": "square ",
-        "pl": ""
-      },
-      "description": {
-        "en": "meter",
-        "pl": "metr kwadratowy"
-      },
-      "one": 1,
-      "prefixes": [
-        {
-          "symbol": "k",
-          "description": {
-            "en": "kilo"
-          },
-          "exp": 6,
-          "position": 3
-        },
-        {
-          "symbol": "d",
-          "description": {
-            "en": "deci",
-            "pl": "decy"
-          },
-          "exp": -2
-        },
-        {
-          "symbol": "c",
-          "description": {
-            "en": "centi",
-            "pl": "centy"
-          },
-          "": -4
-        },
-      ]
-    },
-    {
-      "symbol": "in²",
-      "description": {
-        "en": "square inch",
-        "pl": "cal kwadratowy"
-      },
-      "one": 0.00064516
-    }
-  ]
-}
-
-```
-You can find more measures files on this folder: [./app/src/main/assets/converters](./app/src/main/assets/converters)
-
-### Properties
-|property|value|
-|---|-----|
-|file|`{name, version, author, global, units}`|
-|||
-|`name`|`{"country_code" : "`measure name`"}`|
-|`version`|integer|
-|`author`|`["`author name`"]`|
-|`global`|base country code name|
-|`units`|`[{symbol, descriptionPrefix, description, one, shift, shift2, expBase, prefixes}]`|
-|||
-|`symbol`|base unit symbol|
-|`descriptionPrefix`|`{"country_code" : "`description prefix`"}`|
-|`description`|`{"country_code" : "`description`"}`|
-|`one`|number of multiples of base unit, default is `1`|
-|`shift`|number of shift to the basic unit, default is `0`|
-|`shift2`|number of shift to the basic unit, default is `0`|
-|`expBase`|exponent base for prefixes, default is `10`|
-|`prefixes`|`[{symbol, description, exp}]`|
-|||
-|`symbol`|prefix symbol|
-|`description`|`{"country_code" : "`prefix description`"}`|
-|`exp`|prefix exponent|
-
-### Equations
-
-In the file you define parameters for the equation that calculate target unit value from base unit:
-
-$$
-y = \alpha * (x + \Delta_1) + \Delta_2
-$$
-
-where: 
-
-*  $x$ - value of base unit
-*  $y$ - value of target unit
-*  $\alpha$ - `one` - multiply of base value
-*  $\Delta_1$ - `shift_1` - shift base value before multiply
-*  $\Delta_2$ - `shift_2` - shift base value after multiply
-
-For calculate base unit value form target unit, the equation is:
-
-$$
-x = \frac{1}{\alpha} * (y - \Delta_2) - \Delta_1
-$$
-
-To calculate from one unit to another, it used this formula:
-
-$$
-f(x) = \frac{1}{\alpha^T} * (\alpha^S * (x + \Delta_1^S) + \Delta_2^S - \Delta_2^T) - \Delta_1^T
-$$
-
-where: 
-
-*  $x$ - value of source unit
-*  $f(x)$ - value of target unit
-*  $\alpha^S$ - `one` from source unit
-*  $\Delta_1^S$ - `shift_1` from source unit
-*  $\Delta_2^S$ - `shift_2` from source unit
-*  $\alpha^T$ - `one` from target unit
-*  $\Delta_1^T$ - `shift_1` from target unit
-*  $\Delta_2^T$ - `shift_2` from target unit
-
-
-## Screens
-
-![](./img/readme/converter-blue.png)
-![](./img/readme/converter-units.png)
-![](./img/readme/converter-measures.png)
-![](./img/readme/converter-green.png)
-![](./img/readme/converter-red.png)
-![](./img/readme/converter-landscape.png)
+Icons are [Material Symbols](https://fonts.google.com/icons) by Google, licensed under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The color palettes are generated with
+[Material Color Utilities](https://github.com/material-foundation/material-color-utilities).
 
 ## License
+
 MIT

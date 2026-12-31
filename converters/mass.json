@@ -1,0 +1,20 @@
+{
+  "format": 2,
+  "name": { "en": "Mass", "pl": "Masa" },
+  "icon": "mass",
+  "base": "g",
+  "defaults": ["kg", "lb"],
+  "order": ["t", "kg", "dag", "g", "mg", "µg"],
+  "units": [
+    { "symbol": "g", "name": { "en": "gram", "pl": "gram" }, "prefixes": ["k", "da", "m", "µ"] },
+    { "symbol": "t", "name": { "en": "tonne", "pl": "tona" }, "factor": 1000000 },
+    { "symbol": "lb", "name": { "en": "pound", "pl": "funt" }, "factor": 453.59237 },
+    { "symbol": "oz", "name": { "en": "ounce", "pl": "uncja" }, "factor": "453.59237 / 16" },
+    { "symbol": "st", "name": { "en": "stone", "pl": "kamień" }, "factor": "453.59237 * 14" },
+    { "symbol": "gr", "name": { "en": "grain", "pl": "gran" }, "factor": "453.59237 / 7000" },
+    { "symbol": "oz t", "name": { "en": "troy ounce", "pl": "uncja trojańska" }, "factor": "453.59237 / 7000 * 480" },
+    { "symbol": "ct", "name": { "en": "carat", "pl": "karat" }, "factor": 0.2 },
+    { "symbol": "ton (US)", "name": { "en": "short ton", "pl": "tona amerykańska (krótka)" }, "factor": "453.59237 * 2000" },
+    { "symbol": "ton (UK)", "name": { "en": "long ton", "pl": "tona angielska (długa)" }, "factor": "453.59237 * 2240" }
+  ]
+}

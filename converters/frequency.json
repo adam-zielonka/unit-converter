@@ -1,0 +1,14 @@
+{
+  "format": 2,
+  "name": { "en": "Frequency", "pl": "Częstotliwość" },
+  "icon": "frequency",
+  "base": "Hz",
+  "defaults": ["Hz", "rpm"],
+  "order": ["mHz", "Hz", "kHz", "MHz", "GHz", "THz"],
+  "units": [
+    { "symbol": "Hz", "name": { "en": "hertz", "pl": "herc" }, "prefixes": ["m", "k", "M", "G", "T"] },
+    { "symbol": "rpm", "name": { "en": "revolution per minute", "pl": "obrót na minutę" }, "factor": "1 / 60" },
+    { "symbol": "rad/s", "name": { "en": "radian per second", "pl": "radian na sekundę" }, "factor": "1 / (2 * pi)" },
+    { "symbol": "°/s", "name": { "en": "degree per second", "pl": "stopień na sekundę" }, "factor": "1 / 360" }
+  ]
+}
