@@ -27,6 +27,18 @@ data class LocalizedText(val values: Map<String, String> = emptyMap()) {
     fun get(language: String): String =
         values[language] ?: values[FALLBACK] ?: values[UNSPECIFIED] ?: values.values.firstOrNull().orEmpty()
 
+    /**
+     * The text for [language] as a label, with its first letter in upper case. The letter is raised
+     * by the rules of the language the text is in: the Turkish `inç` becomes `İnç`.
+     */
+    fun label(language: String): String {
+        val text = get(language)
+        return when {
+            language == TURKISH && language in values && text.startsWith('i') -> "İ" + text.substring(1)
+            else -> text.replaceFirstChar { it.uppercase() }
+        }
+    }
+
     /** The text exactly in [language], or null when it would be a fallback. */
     fun exact(language: String): String? = values[language]
 
@@ -48,6 +60,7 @@ data class LocalizedText(val values: Map<String, String> = emptyMap()) {
     companion object {
         const val FALLBACK = "en"
         const val UNSPECIFIED = ""
+        private const val TURKISH = "tr"
         val EMPTY = LocalizedText()
 
         fun of(vararg pairs: Pair<String, String>) = LocalizedText(linkedMapOf(*pairs))

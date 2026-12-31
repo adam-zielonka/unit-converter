@@ -1,0 +1,233 @@
+{
+  "language": "tr",
+  "prefixes": {
+    "Q": "kuetta",
+    "R": "ronna",
+    "Y": "yotta",
+    "Z": "zetta",
+    "E": "eksa",
+    "P": "peta",
+    "T": "tera",
+    "G": "giga",
+    "M": "mega",
+    "k": "kilo",
+    "h": "hekto",
+    "da": "deka",
+    "d": "desi",
+    "c": "santi",
+    "m": "mili",
+    "µ": "mikro",
+    "n": "nano",
+    "p": "piko",
+    "f": "femto",
+    "a": "atto",
+    "z": "zepto",
+    "y": "yokto",
+    "r": "ronto",
+    "q": "kuekto",
+    "Yi": "yobi",
+    "Zi": "zebi",
+    "Ei": "eksbi",
+    "Pi": "pebi",
+    "Ti": "tebi",
+    "Gi": "gibi",
+    "Mi": "mebi",
+    "Ki": "kibi"
+  },
+  "converters": {
+    "length": {
+      "name": "Uzunluk",
+      "units": {
+        "m": "metre",
+        "mi": "mil",
+        "yd": "yarda",
+        "ft": "fit",
+        "in": "inç",
+        "nmi": "deniz mili",
+        "au": "astronomik birim",
+        "ly": "ışık yılı"
+      }
+    },
+    "area": {
+      "name": "Alan",
+      "units": {
+        "m²": "metrekare",
+        "ha": "hektar",
+        "a": "ar",
+        "mi²": "mil kare",
+        "ac": "akre",
+        "yd²": "yarda kare",
+        "ft²": "fit kare",
+        "in²": "inç kare",
+        "nmi²": "deniz mili kare"
+      }
+    },
+    "volume": {
+      "name": "Hacim",
+      "units": {
+        "m³": "metreküp",
+        "l": "litre",
+        "gal (US)": "ABD galonu",
+        "qt (US)": "ABD kuartı",
+        "pt (US)": "ABD pinti",
+        "cup (US)": "ABD bardağı",
+        "fl oz (US)": "ABD sıvı onsu",
+        "tbsp (US)": "ABD yemek kaşığı",
+        "tsp (US)": "ABD çay kaşığı",
+        "gal (UK)": "İngiliz galonu",
+        "pt (UK)": "İngiliz pinti",
+        "fl oz (UK)": "İngiliz sıvı onsu",
+        "bbl": "petrol varili",
+        "yd³": "yarda küp",
+        "ft³": "fit küp",
+        "in³": "inç küp"
+      }
+    },
+    "mass": {
+      "name": "Kütle",
+      "units": {
+        "g": "gram",
+        "t": "ton",
+        "lb": "libre",
+        "oz": "ons",
+        "st": "stone",
+        "gr": "grain",
+        "oz t": "troy ons",
+        "ct": "karat",
+        "ton (US)": "kısa ton",
+        "ton (UK)": "uzun ton"
+      }
+    },
+    "temperature": {
+      "name": "Sıcaklık",
+      "units": {
+        "°C": "Celsius derecesi",
+        "°F": "Fahrenheit derecesi",
+        "K": "kelvin",
+        "°R": "Rankine derecesi",
+        "°Ré": "Réaumur derecesi",
+        "°N": "Newton derecesi",
+        "°Rø": "Rømer derecesi",
+        "°De": "Delisle derecesi"
+      }
+    },
+    "speed": {
+      "name": "Hız",
+      "units": {
+        "m/s": "metre bölü saniye",
+        "km/h": "kilometre bölü saat",
+        "mph": "mil bölü saat",
+        "kn": "knot",
+        "ft/s": "fit bölü saniye",
+        "in/s": "inç bölü saniye",
+        "m/h": "metre bölü saat",
+        "Ma": "Mach (ISA, deniz seviyesi)",
+        "c": "ışık hızı"
+      }
+    },
+    "time": {
+      "name": "Zaman",
+      "units": {
+        "s": "saniye",
+        "min": "dakika",
+        "h": "saat",
+        "d": "gün",
+        "wk": "hafta",
+        "mo": "ay (ortalama)",
+        "y": "yıl (365 gün)",
+        "y (avg)": "yıl (ortalama)"
+      }
+    },
+    "data": {
+      "name": "Veri boyutu",
+      "units": {
+        "b": "bit",
+        "B": "bayt"
+      }
+    },
+    "data-rate": {
+      "name": "Veri aktarım hızı",
+      "units": {
+        "bit/s": "bit bölü saniye",
+        "B/s": "bayt bölü saniye"
+      }
+    },
+    "power": {
+      "name": "Güç",
+      "units": {
+        "W": "watt",
+        "hp(M)": "metrik beygir gücü (PS)",
+        "hp(I)": "mekanik beygir gücü",
+        "hp(E)": "elektrik beygir gücü",
+        "hp(S)": "kazan beygir gücü",
+        "BTU/h": "BTU bölü saat",
+        "ft·lbf/s": "fit libre-kuvvet bölü saniye"
+      }
+    },
+    "energy": {
+      "name": "Enerji",
+      "units": {
+        "J": "joule",
+        "Wh": "watt saat",
+        "cal": "kalori",
+        "BTU": "İngiliz ısı birimi (IT)",
+        "eV": "elektronvolt",
+        "ft·lbf": "fit libre-kuvvet",
+        "erg": "erg"
+      }
+    },
+    "pressure": {
+      "name": "Basınç",
+      "units": {
+        "Pa": "pascal",
+        "bar": "bar",
+        "atm": "standart atmosfer",
+        "at": "teknik atmosfer",
+        "psi": "libre bölü inç kare",
+        "Torr": "torr",
+        "mmHg": "milimetre cıva",
+        "inHg": "inç cıva",
+        "mmH2O": "milimetre su sütunu"
+      }
+    },
+    "force": {
+      "name": "Kuvvet",
+      "units": {
+        "N": "newton",
+        "kgf": "kilogram-kuvvet",
+        "lbf": "libre-kuvvet",
+        "pdl": "poundal",
+        "dyn": "din"
+      }
+    },
+    "angle": {
+      "name": "Açı",
+      "units": {
+        "°": "derece",
+        "rad": "radyan",
+        "gon": "grad",
+        "arcmin": "yay dakikası",
+        "arcsec": "yay saniyesi",
+        "turn": "tur"
+      }
+    },
+    "frequency": {
+      "name": "Frekans",
+      "units": {
+        "Hz": "hertz",
+        "rpm": "devir bölü dakika",
+        "rad/s": "radyan bölü saniye",
+        "°/s": "derece bölü saniye"
+      }
+    },
+    "fuel": {
+      "name": "Yakıt tüketimi",
+      "units": {
+        "l/100km": "litre bölü 100 kilometre",
+        "km/l": "kilometre bölü litre",
+        "mpg (US)": "mil bölü ABD galonu",
+        "mpg (UK)": "mil bölü İngiliz galonu"
+      }
+    }
+  }
+}

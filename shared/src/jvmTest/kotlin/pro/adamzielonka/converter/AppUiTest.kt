@@ -6,9 +6,11 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -22,6 +24,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.runDesktopComposeUiTest
+import pro.adamzielonka.converter.i18n.Strings
 import pro.adamzielonka.converter.platform.KeyValueStore
 import pro.adamzielonka.converter.platform.MemoryStore
 import kotlin.test.Test
@@ -236,6 +239,34 @@ class AppUiTest {
         onNodeWithTag("back").performClick()
         waitForIdle()
         onNodeWithTag("converter-title", useUnmergedTree = true).assertTextEquals("Długość")
+    }
+
+    @Test
+    fun everyLanguageShowsItsOwnTextsAndUnitNames() = app { viewModel ->
+        openFromMenu("nav-settings")
+        for (strings in Strings.ALL) {
+            val code = strings.languageCode
+            onNodeWithTag("language-$code").performScrollTo().performClick()
+            waitForIdle()
+            assertEquals(code, viewModel.language)
+            onNodeWithText(strings.settings).assertExists()
+            onNodeWithTag("language-$code").assertTextEquals(strings.languageName)
+        }
+
+        onNodeWithTag("language-es").performScrollTo().performClick()
+        onNodeWithTag("back").performClick()
+        waitForIdle()
+        onNodeWithTag("converter-title", useUnmergedTree = true).assertTextEquals("Longitud")
+        onNodeWithTag("unit-top").assertContentDescriptionEquals("Seleccionar unidad: Kilómetro")
+        onNodeWithTag("unit-bottom").assertContentDescriptionEquals("Seleccionar unidad: Milla")
+    }
+
+    @Test
+    fun turkishNamesStartWithTheDottedCapital() = app(store("""{"language":"tr","decimalSeparator":"Dot"}""")) {
+        onNodeWithTag("converter-title", useUnmergedTree = true).assertTextEquals("Uzunluk")
+        onNodeWithTag("unit-bottom").performClick()
+        onNodeWithTag("unit-option-in").performScrollTo().assertTextContains("İnç")
+        onNodeWithTag("unit-option-ly").performScrollTo().assertTextContains("Işık yılı")
     }
 
     @Test

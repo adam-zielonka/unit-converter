@@ -1,0 +1,233 @@
+{
+  "language": "sv",
+  "prefixes": {
+    "Q": "quetta",
+    "R": "ronna",
+    "Y": "yotta",
+    "Z": "zetta",
+    "E": "exa",
+    "P": "peta",
+    "T": "tera",
+    "G": "giga",
+    "M": "mega",
+    "k": "kilo",
+    "h": "hekto",
+    "da": "deka",
+    "d": "deci",
+    "c": "centi",
+    "m": "milli",
+    "µ": "mikro",
+    "n": "nano",
+    "p": "piko",
+    "f": "femto",
+    "a": "atto",
+    "z": "zepto",
+    "y": "yokto",
+    "r": "ronto",
+    "q": "quekto",
+    "Yi": "yobi",
+    "Zi": "zebi",
+    "Ei": "exbi",
+    "Pi": "pebi",
+    "Ti": "tebi",
+    "Gi": "gibi",
+    "Mi": "mebi",
+    "Ki": "kibi"
+  },
+  "converters": {
+    "length": {
+      "name": "Längd",
+      "units": {
+        "m": "meter",
+        "mi": "engelsk mil",
+        "yd": "yard",
+        "ft": "fot",
+        "in": "tum",
+        "nmi": "nautisk mil",
+        "au": "astronomisk enhet",
+        "ly": "ljusår"
+      }
+    },
+    "area": {
+      "name": "Area",
+      "units": {
+        "m²": "kvadrat{prefix}meter",
+        "ha": "hektar",
+        "a": "ar",
+        "mi²": "engelsk kvadratmil",
+        "ac": "acre",
+        "yd²": "kvadratyard",
+        "ft²": "kvadratfot",
+        "in²": "kvadrattum",
+        "nmi²": "nautisk kvadratmil"
+      }
+    },
+    "volume": {
+      "name": "Volym",
+      "units": {
+        "m³": "kubik{prefix}meter",
+        "l": "liter",
+        "gal (US)": "amerikansk gallon",
+        "qt (US)": "amerikansk quart",
+        "pt (US)": "amerikansk pint",
+        "cup (US)": "amerikansk cup",
+        "fl oz (US)": "amerikanskt vätskeuns",
+        "tbsp (US)": "amerikansk matsked",
+        "tsp (US)": "amerikansk tesked",
+        "gal (UK)": "brittisk gallon",
+        "pt (UK)": "brittisk pint",
+        "fl oz (UK)": "brittiskt vätskeuns",
+        "bbl": "oljefat",
+        "yd³": "kubikyard",
+        "ft³": "kubikfot",
+        "in³": "kubiktum"
+      }
+    },
+    "mass": {
+      "name": "Massa",
+      "units": {
+        "g": "gram",
+        "t": "ton",
+        "lb": "pund",
+        "oz": "uns",
+        "st": "stone",
+        "gr": "grain",
+        "oz t": "troyuns",
+        "ct": "karat",
+        "ton (US)": "amerikanskt ton (short ton)",
+        "ton (UK)": "brittiskt ton (long ton)"
+      }
+    },
+    "temperature": {
+      "name": "Temperatur",
+      "units": {
+        "°C": "grad Celsius",
+        "°F": "grad Fahrenheit",
+        "K": "kelvin",
+        "°R": "grad Rankine",
+        "°Ré": "grad Réaumur",
+        "°N": "grad Newton",
+        "°Rø": "grad Rømer",
+        "°De": "grad Delisle"
+      }
+    },
+    "speed": {
+      "name": "Hastighet",
+      "units": {
+        "m/s": "meter per sekund",
+        "km/h": "kilometer per timme",
+        "mph": "engelsk mil per timme",
+        "kn": "knop",
+        "ft/s": "fot per sekund",
+        "in/s": "tum per sekund",
+        "m/h": "meter per timme",
+        "Ma": "mach (ISA, havsnivå)",
+        "c": "ljusets hastighet"
+      }
+    },
+    "time": {
+      "name": "Tid",
+      "units": {
+        "s": "sekund",
+        "min": "minut",
+        "h": "timme",
+        "d": "dygn",
+        "wk": "vecka",
+        "mo": "månad (genomsnitt)",
+        "y": "år (365 dygn)",
+        "y (avg)": "år (genomsnitt)"
+      }
+    },
+    "data": {
+      "name": "Datastorlek",
+      "units": {
+        "b": "bit",
+        "B": "byte"
+      }
+    },
+    "data-rate": {
+      "name": "Överföringshastighet",
+      "units": {
+        "bit/s": "bit per sekund",
+        "B/s": "byte per sekund"
+      }
+    },
+    "power": {
+      "name": "Effekt",
+      "units": {
+        "W": "watt",
+        "hp(M)": "metrisk hästkraft (hk)",
+        "hp(I)": "brittisk hästkraft (hp)",
+        "hp(E)": "elektrisk hästkraft",
+        "hp(S)": "pannhästkraft",
+        "BTU/h": "BTU per timme",
+        "ft·lbf/s": "fot-pundkraft per sekund"
+      }
+    },
+    "energy": {
+      "name": "Energi",
+      "units": {
+        "J": "joule",
+        "Wh": "wattimme",
+        "cal": "kalori",
+        "BTU": "British thermal unit (IT)",
+        "eV": "elektronvolt",
+        "ft·lbf": "fot-pundkraft",
+        "erg": "erg"
+      }
+    },
+    "pressure": {
+      "name": "Tryck",
+      "units": {
+        "Pa": "pascal",
+        "bar": "bar",
+        "atm": "standardatmosfär",
+        "at": "teknisk atmosfär",
+        "psi": "pund per kvadrattum",
+        "Torr": "torr",
+        "mmHg": "millimeter kvicksilver",
+        "inHg": "tum kvicksilver",
+        "mmH2O": "millimeter vattenpelare"
+      }
+    },
+    "force": {
+      "name": "Kraft",
+      "units": {
+        "N": "newton",
+        "kgf": "kilopond",
+        "lbf": "pundkraft",
+        "pdl": "poundal",
+        "dyn": "dyn"
+      }
+    },
+    "angle": {
+      "name": "Vinkel",
+      "units": {
+        "°": "grad",
+        "rad": "radian",
+        "gon": "gon",
+        "arcmin": "bågminut",
+        "arcsec": "bågsekund",
+        "turn": "varv"
+      }
+    },
+    "frequency": {
+      "name": "Frekvens",
+      "units": {
+        "Hz": "hertz",
+        "rpm": "varv per minut",
+        "rad/s": "radian per sekund",
+        "°/s": "grad per sekund"
+      }
+    },
+    "fuel": {
+      "name": "Bränsleförbrukning",
+      "units": {
+        "l/100km": "liter per 100 kilometer",
+        "km/l": "kilometer per liter",
+        "mpg (US)": "engelsk mil per amerikansk gallon",
+        "mpg (UK)": "engelsk mil per brittisk gallon"
+      }
+    }
+  }
+}

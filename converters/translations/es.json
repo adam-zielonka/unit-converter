@@ -1,0 +1,233 @@
+{
+  "language": "es",
+  "prefixes": {
+    "Q": "quetta",
+    "R": "ronna",
+    "Y": "yotta",
+    "Z": "zetta",
+    "E": "exa",
+    "P": "peta",
+    "T": "tera",
+    "G": "giga",
+    "M": "mega",
+    "k": "kilo",
+    "h": "hecto",
+    "da": "deca",
+    "d": "deci",
+    "c": "centi",
+    "m": "mili",
+    "µ": "micro",
+    "n": "nano",
+    "p": "pico",
+    "f": "femto",
+    "a": "atto",
+    "z": "zepto",
+    "y": "yocto",
+    "r": "ronto",
+    "q": "quecto",
+    "Yi": "yobi",
+    "Zi": "zebi",
+    "Ei": "exbi",
+    "Pi": "pebi",
+    "Ti": "tebi",
+    "Gi": "gibi",
+    "Mi": "mebi",
+    "Ki": "kibi"
+  },
+  "converters": {
+    "length": {
+      "name": "Longitud",
+      "units": {
+        "m": { "name": "metro", "prefixes": { "k": "kiló", "d": "decí", "c": "centí", "m": "milí", "µ": "micró", "n": "nanó" } },
+        "mi": "milla",
+        "yd": "yarda",
+        "ft": "pie",
+        "in": "pulgada",
+        "nmi": "milla náutica",
+        "au": "unidad astronómica",
+        "ly": "año luz"
+      }
+    },
+    "area": {
+      "name": "Superficie",
+      "units": {
+        "m²": { "name": "{prefix}metro cuadrado", "prefixes": { "k": "kiló", "d": "decí", "c": "centí", "m": "milí", "µ": "micró" } },
+        "ha": "hectárea",
+        "a": "área",
+        "mi²": "milla cuadrada",
+        "ac": "acre",
+        "yd²": "yarda cuadrada",
+        "ft²": "pie cuadrado",
+        "in²": "pulgada cuadrada",
+        "nmi²": "milla náutica cuadrada"
+      }
+    },
+    "volume": {
+      "name": "Volumen",
+      "units": {
+        "m³": { "name": "{prefix}metro cúbico", "prefixes": { "d": "decí", "c": "centí", "m": "milí" } },
+        "l": "litro",
+        "gal (US)": "galón estadounidense",
+        "qt (US)": "cuarto estadounidense",
+        "pt (US)": "pinta estadounidense",
+        "cup (US)": "taza estadounidense",
+        "fl oz (US)": "onza líquida estadounidense",
+        "tbsp (US)": "cucharada estadounidense",
+        "tsp (US)": "cucharadita estadounidense",
+        "gal (UK)": "galón imperial",
+        "pt (UK)": "pinta imperial",
+        "fl oz (UK)": "onza líquida imperial",
+        "bbl": "barril de petróleo",
+        "yd³": "yarda cúbica",
+        "ft³": "pie cúbico",
+        "in³": "pulgada cúbica"
+      }
+    },
+    "mass": {
+      "name": "Masa",
+      "units": {
+        "g": "gramo",
+        "t": "tonelada",
+        "lb": "libra",
+        "oz": "onza",
+        "st": "stone",
+        "gr": "grano",
+        "oz t": "onza troy",
+        "ct": "quilate",
+        "ton (US)": "tonelada corta",
+        "ton (UK)": "tonelada larga"
+      }
+    },
+    "temperature": {
+      "name": "Temperatura",
+      "units": {
+        "°C": "grado Celsius",
+        "°F": "grado Fahrenheit",
+        "K": "kelvin",
+        "°R": "grado Rankine",
+        "°Ré": "grado Réaumur",
+        "°N": "grado Newton",
+        "°Rø": "grado Rømer",
+        "°De": "grado Delisle"
+      }
+    },
+    "speed": {
+      "name": "Velocidad",
+      "units": {
+        "m/s": { "name": "metro por segundo", "prefixes": { "k": "kiló", "c": "centí" } },
+        "km/h": "kilómetro por hora",
+        "mph": "milla por hora",
+        "kn": "nudo",
+        "ft/s": "pie por segundo",
+        "in/s": "pulgada por segundo",
+        "m/h": { "name": "metro por hora", "prefixes": { "c": "centí" } },
+        "Ma": "Mach (ISA, nivel del mar)",
+        "c": "velocidad de la luz"
+      }
+    },
+    "time": {
+      "name": "Tiempo",
+      "units": {
+        "s": "segundo",
+        "min": "minuto",
+        "h": "hora",
+        "d": "día",
+        "wk": "semana",
+        "mo": "mes (promedio)",
+        "y": "año (365 días)",
+        "y (avg)": "año (promedio)"
+      }
+    },
+    "data": {
+      "name": "Tamaño de datos",
+      "units": {
+        "b": "bit",
+        "B": "byte"
+      }
+    },
+    "data-rate": {
+      "name": "Velocidad de transferencia de datos",
+      "units": {
+        "bit/s": "bit por segundo",
+        "B/s": "byte por segundo"
+      }
+    },
+    "power": {
+      "name": "Potencia",
+      "units": {
+        "W": "vatio",
+        "hp(M)": "caballo de vapor (CV)",
+        "hp(I)": "caballo de fuerza mecánico (hp)",
+        "hp(E)": "caballo de fuerza eléctrico",
+        "hp(S)": "caballo de fuerza de caldera",
+        "BTU/h": "BTU por hora",
+        "ft·lbf/s": "pie-libra-fuerza por segundo"
+      }
+    },
+    "energy": {
+      "name": "Energía",
+      "units": {
+        "J": "julio",
+        "Wh": "vatio-hora",
+        "cal": "caloría",
+        "BTU": "unidad térmica británica (IT)",
+        "eV": "electronvoltio",
+        "ft·lbf": "pie-libra-fuerza",
+        "erg": "ergio"
+      }
+    },
+    "pressure": {
+      "name": "Presión",
+      "units": {
+        "Pa": "pascal",
+        "bar": "bar",
+        "atm": "atmósfera estándar",
+        "at": "atmósfera técnica",
+        "psi": "libra por pulgada cuadrada",
+        "Torr": "torr",
+        "mmHg": "milímetro de mercurio",
+        "inHg": "pulgada de mercurio",
+        "mmH2O": "milímetro de agua"
+      }
+    },
+    "force": {
+      "name": "Fuerza",
+      "units": {
+        "N": "newton",
+        "kgf": "kilogramo-fuerza",
+        "lbf": "libra-fuerza",
+        "pdl": "poundal",
+        "dyn": "dina"
+      }
+    },
+    "angle": {
+      "name": "Ángulo",
+      "units": {
+        "°": "grado",
+        "rad": { "name": "radián", "prefixes": { "m": "milir" } },
+        "gon": "grado centesimal",
+        "arcmin": "minuto de arco",
+        "arcsec": "segundo de arco",
+        "turn": "vuelta"
+      }
+    },
+    "frequency": {
+      "name": "Frecuencia",
+      "units": {
+        "Hz": "hercio",
+        "rpm": "revolución por minuto",
+        "rad/s": "radián por segundo",
+        "°/s": "grado por segundo"
+      }
+    },
+    "fuel": {
+      "name": "Consumo de combustible",
+      "units": {
+        "l/100km": "litro por 100 kilómetros",
+        "km/l": "kilómetro por litro",
+        "mpg (US)": "milla por galón estadounidense",
+        "mpg (UK)": "milla por galón imperial"
+      }
+    }
+  }
+}

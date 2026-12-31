@@ -99,7 +99,7 @@ fun UnitEditorDialog(
         Relation.Factor -> checkFactor(unit.factor.orEmpty())
         Relation.Formula -> checkFormula(unit.formula.orEmpty(), symbol, base)
     }
-    val standardSelected = unit.prefixes.filter { it.isStandardReference }.map { Prefixes.normalize(it.symbol) }
+    val standardSelected = unit.prefixes.filter { it.isStandard }.map { Prefixes.normalize(it.symbol) }
 
     fun result(): ConverterDefinition {
         val cleaned = unit.copy(
@@ -240,7 +240,7 @@ fun UnitEditorDialog(
                     modifier = Modifier.testTag("prefix-${prefix.symbol}"),
                 )
             }
-            for (custom in unit.prefixes.filterNot { it.isStandardReference }) {
+            for (custom in unit.prefixes.filterNot { it.isStandard }) {
                 InputChip(
                     selected = true,
                     onClick = { unit = unit.copy(prefixes = unit.prefixes - custom) },
@@ -283,10 +283,11 @@ private fun Label(text: String) {
 
 /** Adds or removes a standard prefix, keeping standard prefixes from the largest to the smallest. */
 private fun toggled(prefixes: List<PrefixDefinition>, symbol: String): List<PrefixDefinition> {
-    val standard = prefixes.filter { it.isStandardReference }.map { Prefixes.normalize(it.symbol) }
-    val updated = if (symbol in standard) standard - symbol else standard + symbol
+    val standard = prefixes.filter { it.isStandard }.associateBy { Prefixes.normalize(it.symbol) }
+    val updated = if (symbol in standard) standard.keys - symbol else standard.keys + symbol
     val sorted = updated.sortedBy { selected -> ALL_PREFIXES.indexOfFirst { it.symbol == selected } }
-    return sorted.map { PrefixDefinition(it) } + prefixes.filterNot { it.isStandardReference }
+    // A standard prefix may carry another name for this unit; that name stays with it.
+    return sorted.map { standard[it] ?: PrefixDefinition(it) } + prefixes.filterNot { it.isStandard }
 }
 
 private fun checkFactor(text: String): Check {

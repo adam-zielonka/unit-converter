@@ -88,7 +88,8 @@ data class UnitDefinition(
 
 /**
  * A reference to a standard prefix (written in a file as just its symbol, `"k"`),
- * or a custom prefix with its own name and factor.
+ * a standard prefix with another name for this unit (`{"symbol": "k", "name": {"es": "kiló"}}`,
+ * so that the Spanish kilometer is `kilómetro`), or a custom prefix with its own name and factor.
  */
 @Serializable(with = PrefixDefinitionSerializer::class)
 data class PrefixDefinition(
@@ -96,7 +97,11 @@ data class PrefixDefinition(
     val name: LocalizedText? = null,
     val factor: String? = null,
 ) {
+    /** Written as a bare symbol: both the name and the factor come from the standard prefix. */
     val isStandardReference: Boolean get() = name == null && factor == null
+
+    /** Takes its factor from the standard prefix of this symbol, which it may rename. */
+    val isStandard: Boolean get() = factor == null && (name == null || Prefixes.find(symbol) != null)
 }
 
 /** Accepts both `"0.3048"` and `0.3048`; the digits are kept as written so nothing is lost to a double. */

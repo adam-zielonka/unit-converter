@@ -111,7 +111,7 @@ private fun symbolsOf(unit: UnitDefinition): List<String> =
     listOf(unit.symbol) + unit.prefixes.map { prefixSymbol(it) + unit.symbol }
 
 private fun prefixSymbol(prefix: PrefixDefinition): String =
-    if (prefix.isStandardReference) Prefixes.normalize(prefix.symbol) else prefix.symbol
+    if (prefix.isStandard) Prefixes.normalize(prefix.symbol) else prefix.symbol
 
 private fun reads(formula: String, symbol: String, base: String?): Boolean = try {
     Expression.unitToBase(formula, symbol, base)

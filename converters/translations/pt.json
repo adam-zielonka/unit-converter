@@ -1,0 +1,282 @@
+{
+  "language": "pt",
+  "prefixes": {
+    "Q": "quetta",
+    "R": "ronna",
+    "Y": "yotta",
+    "Z": "zetta",
+    "E": "exa",
+    "P": "peta",
+    "T": "tera",
+    "G": "giga",
+    "M": "mega",
+    "k": "quilo",
+    "h": "hecto",
+    "da": "deca",
+    "d": "deci",
+    "c": "centi",
+    "m": "mili",
+    "µ": "micro",
+    "n": "nano",
+    "p": "pico",
+    "f": "femto",
+    "a": "atto",
+    "z": "zepto",
+    "y": "yocto",
+    "r": "ronto",
+    "q": "quecto",
+    "Yi": "yobi",
+    "Zi": "zebi",
+    "Ei": "exbi",
+    "Pi": "pebi",
+    "Ti": "tebi",
+    "Gi": "gibi",
+    "Mi": "mebi",
+    "Ki": "kibi"
+  },
+  "converters": {
+    "length": {
+      "name": "Comprimento",
+      "units": {
+        "m": {
+          "name": "metro",
+          "prefixes": {
+            "k": "quilô",
+            "d": "decí",
+            "c": "centí",
+            "m": "milí",
+            "µ": "micrô",
+            "n": "nanô"
+          }
+        },
+        "mi": "milha",
+        "yd": "jarda",
+        "ft": "pé",
+        "in": "polegada",
+        "nmi": "milha náutica",
+        "au": "unidade astronômica",
+        "ly": "ano-luz"
+      }
+    },
+    "area": {
+      "name": "Área",
+      "units": {
+        "m²": {
+          "name": "metro quadrado",
+          "prefixes": {
+            "k": "quilô",
+            "d": "decí",
+            "c": "centí",
+            "m": "milí",
+            "µ": "micrô"
+          }
+        },
+        "ha": "hectare",
+        "a": "are",
+        "mi²": "milha quadrada",
+        "ac": "acre",
+        "yd²": "jarda quadrada",
+        "ft²": "pé quadrado",
+        "in²": "polegada quadrada",
+        "nmi²": "milha náutica quadrada"
+      }
+    },
+    "volume": {
+      "name": "Volume",
+      "units": {
+        "m³": {
+          "name": "metro cúbico",
+          "prefixes": {
+            "d": "decí",
+            "c": "centí",
+            "m": "milí"
+          }
+        },
+        "l": "litro",
+        "gal (US)": "galão americano",
+        "qt (US)": "quarto americano",
+        "pt (US)": "pint americano",
+        "cup (US)": "xícara americana",
+        "fl oz (US)": "onça líquida americana",
+        "tbsp (US)": "colher de sopa americana",
+        "tsp (US)": "colher de chá americana",
+        "gal (UK)": "galão imperial",
+        "pt (UK)": "pint imperial",
+        "fl oz (UK)": "onça líquida imperial",
+        "bbl": "barril de petróleo",
+        "yd³": "jarda cúbica",
+        "ft³": "pé cúbico",
+        "in³": "polegada cúbica"
+      }
+    },
+    "mass": {
+      "name": "Massa",
+      "units": {
+        "g": "grama",
+        "t": "tonelada",
+        "lb": "libra",
+        "oz": "onça",
+        "st": "stone",
+        "gr": "grão",
+        "oz t": "onça troy",
+        "ct": "quilate",
+        "ton (US)": "tonelada curta",
+        "ton (UK)": "tonelada longa"
+      }
+    },
+    "temperature": {
+      "name": "Temperatura",
+      "units": {
+        "°C": "grau Celsius",
+        "°F": "grau Fahrenheit",
+        "K": "kelvin",
+        "°R": "grau Rankine",
+        "°Ré": "grau Réaumur",
+        "°N": "grau Newton",
+        "°Rø": "grau Rømer",
+        "°De": "grau Delisle"
+      }
+    },
+    "speed": {
+      "name": "Velocidade",
+      "units": {
+        "m/s": {
+          "name": "metro por segundo",
+          "prefixes": {
+            "k": "quilô",
+            "c": "centí"
+          }
+        },
+        "km/h": "quilômetro por hora",
+        "mph": "milha por hora",
+        "kn": "nó",
+        "ft/s": "pé por segundo",
+        "in/s": "polegada por segundo",
+        "m/h": {
+          "name": "metro por hora",
+          "prefixes": {
+            "c": "centí"
+          }
+        },
+        "Ma": "Mach (ISA, nível do mar)",
+        "c": "velocidade da luz"
+      }
+    },
+    "time": {
+      "name": "Tempo",
+      "units": {
+        "s": {
+          "name": "segundo",
+          "prefixes": {
+            "m": "milis",
+            "µ": "micros",
+            "n": "nanos"
+          }
+        },
+        "min": "minuto",
+        "h": "hora",
+        "d": "dia",
+        "wk": "semana",
+        "mo": "mês (médio)",
+        "y": "ano (365 dias)",
+        "y (avg)": "ano (médio)"
+      }
+    },
+    "data": {
+      "name": "Tamanho de dados",
+      "units": {
+        "b": "bit",
+        "B": "byte"
+      }
+    },
+    "data-rate": {
+      "name": "Taxa de transferência de dados",
+      "units": {
+        "bit/s": "bit por segundo",
+        "B/s": "byte por segundo"
+      }
+    },
+    "power": {
+      "name": "Potência",
+      "units": {
+        "W": "watt",
+        "hp(M)": "cavalo-vapor (cv)",
+        "hp(I)": "cavalo de força mecânico (hp)",
+        "hp(E)": "cavalo de força elétrico",
+        "hp(S)": "cavalo de força de caldeira",
+        "BTU/h": "BTU por hora",
+        "ft·lbf/s": "pé-libra-força por segundo"
+      }
+    },
+    "energy": {
+      "name": "Energia",
+      "units": {
+        "J": "joule",
+        "Wh": "watt-hora",
+        "cal": "caloria",
+        "BTU": "unidade térmica britânica (IT)",
+        "eV": "elétron-volt",
+        "ft·lbf": "pé-libra-força",
+        "erg": "erg"
+      }
+    },
+    "pressure": {
+      "name": "Pressão",
+      "units": {
+        "Pa": "pascal",
+        "bar": "bar",
+        "atm": "atmosfera padrão",
+        "at": "atmosfera técnica",
+        "psi": "libra por polegada quadrada",
+        "Torr": "torr",
+        "mmHg": "milímetro de mercúrio",
+        "inHg": "polegada de mercúrio",
+        "mmH2O": "milímetro de coluna de água"
+      }
+    },
+    "force": {
+      "name": "Força",
+      "units": {
+        "N": "newton",
+        "kgf": "quilograma-força",
+        "lbf": "libra-força",
+        "pdl": "poundal",
+        "dyn": "dina"
+      }
+    },
+    "angle": {
+      "name": "Ângulo",
+      "units": {
+        "°": "grau",
+        "rad": {
+          "name": "radiano",
+          "prefixes": {
+            "m": "milir"
+          }
+        },
+        "gon": "grado",
+        "arcmin": "minuto de arco",
+        "arcsec": "segundo de arco",
+        "turn": "volta"
+      }
+    },
+    "frequency": {
+      "name": "Frequência",
+      "units": {
+        "Hz": "hertz",
+        "rpm": "rotação por minuto",
+        "rad/s": "radiano por segundo",
+        "°/s": "grau por segundo"
+      }
+    },
+    "fuel": {
+      "name": "Consumo de combustível",
+      "units": {
+        "l/100km": "litro por 100 quilômetros",
+        "km/l": "quilômetro por litro",
+        "mpg (US)": "milha por galão americano",
+        "mpg (UK)": "milha por galão imperial"
+      }
+    }
+  }
+}

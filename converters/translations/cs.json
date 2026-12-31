@@ -1,0 +1,233 @@
+{
+  "language": "cs",
+  "prefixes": {
+    "Q": "quetta",
+    "R": "ronna",
+    "Y": "yotta",
+    "Z": "zetta",
+    "E": "exa",
+    "P": "peta",
+    "T": "tera",
+    "G": "giga",
+    "M": "mega",
+    "k": "kilo",
+    "h": "hekto",
+    "da": "deka",
+    "d": "deci",
+    "c": "centi",
+    "m": "mili",
+    "µ": "mikro",
+    "n": "nano",
+    "p": "piko",
+    "f": "femto",
+    "a": "atto",
+    "z": "zepto",
+    "y": "yokto",
+    "r": "ronto",
+    "q": "quecto",
+    "Yi": "yobi",
+    "Zi": "zebi",
+    "Ei": "exbi",
+    "Pi": "pebi",
+    "Ti": "tebi",
+    "Gi": "gibi",
+    "Mi": "mebi",
+    "Ki": "kibi"
+  },
+  "converters": {
+    "length": {
+      "name": "Délka",
+      "units": {
+        "m": "metr",
+        "mi": "míle",
+        "yd": "yard",
+        "ft": "stopa",
+        "in": "palec",
+        "nmi": "námořní míle",
+        "au": "astronomická jednotka",
+        "ly": "světelný rok"
+      }
+    },
+    "area": {
+      "name": "Plocha",
+      "units": {
+        "m²": "{prefix}metr čtvereční",
+        "ha": "hektar",
+        "a": "ar",
+        "mi²": "čtvereční míle",
+        "ac": "akr",
+        "yd²": "čtvereční yard",
+        "ft²": "čtvereční stopa",
+        "in²": "čtvereční palec",
+        "nmi²": "čtvereční námořní míle"
+      }
+    },
+    "volume": {
+      "name": "Objem",
+      "units": {
+        "m³": "{prefix}metr krychlový",
+        "l": "litr",
+        "gal (US)": "americký galon",
+        "qt (US)": "americký kvart",
+        "pt (US)": "americká pinta",
+        "cup (US)": "americký šálek",
+        "fl oz (US)": "americká tekutá unce",
+        "tbsp (US)": "americká polévková lžíce",
+        "tsp (US)": "americká čajová lžička",
+        "gal (UK)": "britský galon",
+        "pt (UK)": "britská pinta",
+        "fl oz (UK)": "britská tekutá unce",
+        "bbl": "ropný barel",
+        "yd³": "krychlový yard",
+        "ft³": "krychlová stopa",
+        "in³": "krychlový palec"
+      }
+    },
+    "mass": {
+      "name": "Hmotnost",
+      "units": {
+        "g": "gram",
+        "t": "tuna",
+        "lb": "libra",
+        "oz": "unce",
+        "st": "kámen",
+        "gr": "grain",
+        "oz t": "trojská unce",
+        "ct": "karát",
+        "ton (US)": "americká tuna (krátká)",
+        "ton (UK)": "britská tuna (dlouhá)"
+      }
+    },
+    "temperature": {
+      "name": "Teplota",
+      "units": {
+        "°C": "stupeň Celsia",
+        "°F": "stupeň Fahrenheita",
+        "K": "kelvin",
+        "°R": "stupeň Rankina",
+        "°Ré": "stupeň Réaumura",
+        "°N": "stupeň Newtona",
+        "°Rø": "stupeň Rømera",
+        "°De": "stupeň Delisla"
+      }
+    },
+    "speed": {
+      "name": "Rychlost",
+      "units": {
+        "m/s": "metr za sekundu",
+        "km/h": "kilometr za hodinu",
+        "mph": "míle za hodinu",
+        "kn": "uzel",
+        "ft/s": "stopa za sekundu",
+        "in/s": "palec za sekundu",
+        "m/h": "metr za hodinu",
+        "Ma": "mach (ISA, hladina moře)",
+        "c": "rychlost světla"
+      }
+    },
+    "time": {
+      "name": "Čas",
+      "units": {
+        "s": "sekunda",
+        "min": "minuta",
+        "h": "hodina",
+        "d": "den",
+        "wk": "týden",
+        "mo": "měsíc (průměrný)",
+        "y": "rok (365 dní)",
+        "y (avg)": "rok (průměrný)"
+      }
+    },
+    "data": {
+      "name": "Velikost dat",
+      "units": {
+        "b": "bit",
+        "B": "bajt"
+      }
+    },
+    "data-rate": {
+      "name": "Přenosová rychlost",
+      "units": {
+        "bit/s": "bit za sekundu",
+        "B/s": "bajt za sekundu"
+      }
+    },
+    "power": {
+      "name": "Výkon",
+      "units": {
+        "W": "watt",
+        "hp(M)": "metrická koňská síla (k)",
+        "hp(I)": "mechanická koňská síla",
+        "hp(E)": "elektrická koňská síla",
+        "hp(S)": "kotlová koňská síla",
+        "BTU/h": "BTU za hodinu",
+        "ft·lbf/s": "stopolibra za sekundu"
+      }
+    },
+    "energy": {
+      "name": "Energie",
+      "units": {
+        "J": "joule",
+        "Wh": "watthodina",
+        "cal": "kalorie",
+        "BTU": "britská tepelná jednotka (IT)",
+        "eV": "elektronvolt",
+        "ft·lbf": "stopolibra",
+        "erg": "erg"
+      }
+    },
+    "pressure": {
+      "name": "Tlak",
+      "units": {
+        "Pa": "pascal",
+        "bar": "bar",
+        "atm": "fyzikální atmosféra",
+        "at": "technická atmosféra",
+        "psi": "libra na čtvereční palec",
+        "Torr": "torr",
+        "mmHg": "milimetr rtuťového sloupce",
+        "inHg": "palec rtuťového sloupce",
+        "mmH2O": "milimetr vodního sloupce"
+      }
+    },
+    "force": {
+      "name": "Síla",
+      "units": {
+        "N": "newton",
+        "kgf": "kilogram síly",
+        "lbf": "libra síly",
+        "pdl": "poundal",
+        "dyn": "dyn"
+      }
+    },
+    "angle": {
+      "name": "Úhel",
+      "units": {
+        "°": "stupeň",
+        "rad": "radián",
+        "gon": "grad",
+        "arcmin": "úhlová minuta",
+        "arcsec": "úhlová vteřina",
+        "turn": "otáčka"
+      }
+    },
+    "frequency": {
+      "name": "Frekvence",
+      "units": {
+        "Hz": "hertz",
+        "rpm": "otáčka za minutu",
+        "rad/s": "radián za sekundu",
+        "°/s": "stupeň za sekundu"
+      }
+    },
+    "fuel": {
+      "name": "Spotřeba paliva",
+      "units": {
+        "l/100km": "litr na 100 kilometrů",
+        "km/l": "kilometr na litr",
+        "mpg (US)": "míle na americký galon",
+        "mpg (UK)": "míle na britský galon"
+      }
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "language": "de",
+  "prefixes": {
+    "Q": "quetta",
+    "R": "ronna",
+    "Y": "yotta",
+    "Z": "zetta",
+    "E": "exa",
+    "P": "peta",
+    "T": "tera",
+    "G": "giga",
+    "M": "mega",
+    "k": "kilo",
+    "h": "hekto",
+    "da": "deka",
+    "d": "dezi",
+    "c": "zenti",
+    "m": "milli",
+    "µ": "mikro",
+    "n": "nano",
+    "p": "piko",
+    "f": "femto",
+    "a": "atto",
+    "z": "zepto",
+    "y": "yokto",
+    "r": "ronto",
+    "q": "quekto",
+    "Yi": "yobi",
+    "Zi": "zebi",
+    "Ei": "exbi",
+    "Pi": "pebi",
+    "Ti": "tebi",
+    "Gi": "gibi",
+    "Mi": "mebi",
+    "Ki": "kibi"
+  },
+  "converters": {
+    "length": {
+      "name": "Länge",
+      "units": {
+        "m": "meter",
+        "mi": "Meile",
+        "yd": "Yard",
+        "ft": "Fuß",
+        "in": "Zoll",
+        "nmi": "Seemeile",
+        "au": "Astronomische Einheit",
+        "ly": "Lichtjahr"
+      }
+    },
+    "area": {
+      "name": "Fläche",
+      "units": {
+        "m²": "quadrat{prefix}meter",
+        "ha": "Hektar",
+        "a": "Ar",
+        "mi²": "Quadratmeile",
+        "ac": "Acre",
+        "yd²": "Quadratyard",
+        "ft²": "Quadratfuß",
+        "in²": "Quadratzoll",
+        "nmi²": "Quadratseemeile"
+      }
+    },
+    "volume": {
+      "name": "Volumen",
+      "units": {
+        "m³": "kubik{prefix}meter",
+        "l": "liter",
+        "gal (US)": "US-Gallone",
+        "qt (US)": "US-Quart",
+        "pt (US)": "US-Pint",
+        "cup (US)": "US-Cup",
+        "fl oz (US)": "US-Flüssigunze",
+        "tbsp (US)": "US-Esslöffel",
+        "tsp (US)": "US-Teelöffel",
+        "gal (UK)": "britische Gallone",
+        "pt (UK)": "britisches Pint",
+        "fl oz (UK)": "britische Flüssigunze",
+        "bbl": "Barrel (Erdöl)",
+        "yd³": "Kubikyard",
+        "ft³": "Kubikfuß",
+        "in³": "Kubikzoll"
+      }
+    },
+    "mass": {
+      "name": "Masse",
+      "units": {
+        "g": "gramm",
+        "t": "Tonne",
+        "lb": "Pfund",
+        "oz": "Unze",
+        "st": "Stone",
+        "gr": "Grain",
+        "oz t": "Feinunze",
+        "ct": "Karat",
+        "ton (US)": "amerikanische Tonne (short ton)",
+        "ton (UK)": "britische Tonne (long ton)"
+      }
+    },
+    "temperature": {
+      "name": "Temperatur",
+      "units": {
+        "°C": "Grad Celsius",
+        "°F": "Grad Fahrenheit",
+        "K": "Kelvin",
+        "°R": "Grad Rankine",
+        "°Ré": "Grad Réaumur",
+        "°N": "Grad Newton",
+        "°Rø": "Grad Rømer",
+        "°De": "Grad Delisle"
+      }
+    },
+    "speed": {
+      "name": "Geschwindigkeit",
+      "units": {
+        "m/s": "meter pro Sekunde",
+        "km/h": "Kilometer pro Stunde",
+        "mph": "Meile pro Stunde",
+        "kn": "Knoten",
+        "ft/s": "Fuß pro Sekunde",
+        "in/s": "Zoll pro Sekunde",
+        "m/h": "meter pro Stunde",
+        "Ma": "Mach (ISA, Meereshöhe)",
+        "c": "Lichtgeschwindigkeit"
+      }
+    },
+    "time": {
+      "name": "Zeit",
+      "units": {
+        "s": "sekunde",
+        "min": "Minute",
+        "h": "Stunde",
+        "d": "Tag",
+        "wk": "Woche",
+        "mo": "Monat (Durchschnitt)",
+        "y": "Jahr (365 Tage)",
+        "y (avg)": "Jahr (Durchschnitt)"
+      }
+    },
+    "data": {
+      "name": "Datenmenge",
+      "units": {
+        "b": "bit",
+        "B": "byte"
+      }
+    },
+    "data-rate": {
+      "name": "Datenübertragungsrate",
+      "units": {
+        "bit/s": "bit pro Sekunde",
+        "B/s": "byte pro Sekunde"
+      }
+    },
+    "power": {
+      "name": "Leistung",
+      "units": {
+        "W": "watt",
+        "hp(M)": "Pferdestärke (PS)",
+        "hp(I)": "britische Pferdestärke (hp)",
+        "hp(E)": "elektrische Pferdestärke",
+        "hp(S)": "Kesselpferdestärke",
+        "BTU/h": "BTU pro Stunde",
+        "ft·lbf/s": "Foot-pound pro Sekunde"
+      }
+    },
+    "energy": {
+      "name": "Energie",
+      "units": {
+        "J": "joule",
+        "Wh": "wattstunde",
+        "cal": "kalorie",
+        "BTU": "British thermal unit (IT)",
+        "eV": "elektronenvolt",
+        "ft·lbf": "Foot-pound",
+        "erg": "Erg"
+      }
+    },
+    "pressure": {
+      "name": "Druck",
+      "units": {
+        "Pa": "pascal",
+        "bar": "bar",
+        "atm": "physikalische Atmosphäre",
+        "at": "technische Atmosphäre",
+        "psi": "Pfund pro Quadratzoll",
+        "Torr": "Torr",
+        "mmHg": "Millimeter Quecksilbersäule",
+        "inHg": "Zoll Quecksilbersäule",
+        "mmH2O": "Millimeter Wassersäule"
+      }
+    },
+    "force": {
+      "name": "Kraft",
+      "units": {
+        "N": "newton",
+        "kgf": "Kilopond",
+        "lbf": "Pfund-Kraft",
+        "pdl": "Poundal",
+        "dyn": "Dyn"
+      }
+    },
+    "angle": {
+      "name": "Winkel",
+      "units": {
+        "°": "Grad",
+        "rad": "radiant",
+        "gon": "Gon",
+        "arcmin": "Winkelminute",
+        "arcsec": "Winkelsekunde",
+        "turn": "Vollwinkel"
+      }
+    },
+    "frequency": {
+      "name": "Frequenz",
+      "units": {
+        "Hz": "hertz",
+        "rpm": "Umdrehung pro Minute",
+        "rad/s": "Radiant pro Sekunde",
+        "°/s": "Grad pro Sekunde"
+      }
+    },
+    "fuel": {
+      "name": "Kraftstoffverbrauch",
+      "units": {
+        "l/100km": "Liter pro 100 Kilometer",
+        "km/l": "Kilometer pro Liter",
+        "mpg (US)": "Meile pro US-Gallone",
+        "mpg (UK)": "Meile pro britische Gallone"
+      }
+    }
+  }
+}

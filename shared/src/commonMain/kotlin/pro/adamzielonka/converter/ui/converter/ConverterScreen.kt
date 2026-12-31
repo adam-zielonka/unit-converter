@@ -414,7 +414,7 @@ private fun ValueCard(
         Column(Modifier.fillMaxSize().padding(PaddingValues(start = padding, end = padding, top = padding, bottom = padding))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 UnitChip(
-                    name = unit.name.get(language).ifEmpty { unit.symbol },
+                    name = unit.name.label(language).ifEmpty { unit.symbol },
                     highlighted = isInput,
                     onClick = onPickUnit,
                     modifier = Modifier.weight(1f, fill = false).testTag("unit-$tag"),
@@ -468,7 +468,7 @@ private fun UnitChip(name: String, highlighted: Boolean, onClick: () -> Unit, mo
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
-                name.replaceFirstChar { it.uppercase() },
+                name,
                 style = MaterialTheme.typography.labelLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

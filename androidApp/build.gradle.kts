@@ -68,7 +68,7 @@ android {
 
     androidResources {
         // The libraries bring texts in dozens of languages; the app itself speaks these.
-        localeFilters += listOf("en", "pl")
+        localeFilters += listOf("cs", "de", "en", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt", "sk", "sv", "tr", "uk", "zh")
     }
 
     packaging {
