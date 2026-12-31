@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "name": { "en": "Data transfer rate", "pl": "Szybkość transmisji" },
+  "icon": "data-rate",
+  "base": "bit/s",
+  "defaults": ["Mbit/s", "MB/s"],
+  "units": [
+    { "symbol": "bit/s", "name": { "en": "bit per second", "pl": "bit na sekundę" }, "prefixes": ["k", "M", "G", "T"] },
+    {
+      "symbol": "B/s",
+      "name": { "en": "byte per second", "pl": "bajt na sekundę" },
+      "factor": 8,
+      "prefixes": ["k", "M", "G", "Ki", "Mi", "Gi"]
+    }
+  ]
+}

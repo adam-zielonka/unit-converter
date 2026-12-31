@@ -1,0 +1,37 @@
+# Changelog
+
+## 2.0.0-beta.1 - 2026-12-31
+
+Version 2 is a rewrite: a new engine, a new interface and a web version.
+See [the audit of version 1](docs/audit-v1.md) for the reasoning behind the changes.
+
+### Results that change
+
+- Conversions are exact. `1 ft` is `12 in`, not `12.000000000000002`; rounding happens only for display, and a rounded result is marked with `≈`.
+- The knot is 1.852 km/h (it was ten times too large).
+- The ounce is exactly 1/16 lb.
+- `kB`, `MB`, `GB` are powers of 1000; the powers of 1024 are `KiB`, `MiB`, `GiB`.
+- Miles per hour is `mph` (was `mi`), the minute is `min` (was `m`).
+
+### New
+
+- Seven more converters: pressure, energy, force, angle, frequency, data transfer rate and fuel consumption. 16 converters and 193 units in all, each with an English and a Polish name.
+- A web version of the same app, at https://adam-zielonka.github.io/unit-converter/.
+- Light and dark themes, colors from the wallpaper on Android 12 and newer, layouts for phones, landscape, tablets and desktops.
+- Either value can be typed; the other one follows. A list shows the value in every unit at once.
+- Search in the unit list, a copy button, hardware keyboard support.
+- Precision from 6 to 15 significant digits, optional digit grouping.
+- A new converter editor on one screen: factors and formulas as you would write them (`°C = (°F - 32) * 5/9`), checked while you type; standard prefixes from a list; changing the base unit recalculates the others.
+- A simpler [file format](docs/converter-format.md) for converters. Files of version 1 are still imported.
+- Converters can be reordered, hidden, duplicated and restored to the original.
+
+### Changed
+
+- Android 7.0 or newer is required (was 4.0.3).
+- The app asks for no permissions; files are opened and saved through the system file picker.
+- Settings and your own converters from version 1 are carried over on the first start. Built-in converters you never changed are replaced by the corrected ones.
+- Rewritten in Kotlin with Compose Multiplatform.
+
+## 1.1.28 - 2026-10-20
+
+- Maintenance release from GitHub Releases with a dedicated signing key.

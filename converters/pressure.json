@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": { "en": "Pressure", "pl": "Ciśnienie" },
+  "icon": "pressure",
+  "base": "Pa",
+  "defaults": ["bar", "psi"],
+  "units": [
+    { "symbol": "Pa", "name": { "en": "pascal", "pl": "paskal" }, "prefixes": ["h", "k", "M"] },
+    { "symbol": "bar", "name": { "en": "bar", "pl": "bar" }, "factor": 100000, "prefixes": ["m"] },
+    { "symbol": "atm", "name": { "en": "standard atmosphere", "pl": "atmosfera fizyczna" }, "factor": 101325 },
+    { "symbol": "at", "name": { "en": "technical atmosphere", "pl": "atmosfera techniczna" }, "factor": 98066.5 },
+    { "symbol": "psi", "name": { "en": "pound per square inch", "pl": "funt na cal kwadratowy" }, "factor": "0.45359237 * 9.80665 / 0.0254^2" },
+    { "symbol": "Torr", "name": { "en": "torr", "pl": "tor" }, "factor": "101325 / 760" },
+    { "symbol": "mmHg", "name": { "en": "millimeter of mercury", "pl": "milimetr słupa rtęci" }, "factor": 133.322387415 },
+    { "symbol": "inHg", "name": { "en": "inch of mercury", "pl": "cal słupa rtęci" }, "factor": 3386.389 },
+    { "symbol": "mmH2O", "name": { "en": "millimeter of water", "pl": "milimetr słupa wody" }, "factor": 9.80665 }
+  ]
+}

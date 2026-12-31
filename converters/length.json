@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": { "en": "Length", "pl": "Długość" },
+  "icon": "length",
+  "base": "m",
+  "defaults": ["km", "mi"],
+  "order": ["km", "m", "dm", "cm", "mm", "µm", "nm"],
+  "units": [
+    { "symbol": "m", "name": { "en": "meter", "pl": "metr" }, "prefixes": ["k", "d", "c", "m", "µ", "n"] },
+    { "symbol": "mi", "name": { "en": "mile", "pl": "mila" }, "factor": 1609.344 },
+    { "symbol": "yd", "name": { "en": "yard", "pl": "jard" }, "factor": 0.9144 },
+    { "symbol": "ft", "name": { "en": "foot", "pl": "stopa" }, "factor": 0.3048 },
+    { "symbol": "in", "name": { "en": "inch", "pl": "cal" }, "factor": 0.0254 },
+    { "symbol": "nmi", "name": { "en": "nautical mile", "pl": "mila morska" }, "factor": 1852 },
+    { "symbol": "au", "name": { "en": "astronomical unit", "pl": "jednostka astronomiczna" }, "factor": 149597870700 },
+    { "symbol": "ly", "name": { "en": "light-year", "pl": "rok świetlny" }, "factor": 9460730472580800 }
+  ]
+}

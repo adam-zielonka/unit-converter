@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "name": { "en": "Volume", "pl": "Objętość" },
+  "icon": "volume",
+  "base": "m³",
+  "defaults": ["l", "gal (US)"],
+  "order": ["m³", "dm³", "cm³", "mm³", "hl", "l", "dl", "cl", "ml"],
+  "units": [
+    {
+      "symbol": "m³",
+      "name": { "en": "cubic {prefix}meter", "pl": "{prefix}metr sześcienny" },
+      "prefixes": ["d", "c", "m"],
+      "prefixPower": 3
+    },
+    { "symbol": "l", "name": { "en": "liter", "pl": "litr" }, "factor": 0.001, "prefixes": ["h", "d", "c", "m"] },
+    { "symbol": "gal (US)", "name": { "en": "US gallon", "pl": "galon amerykański" }, "factor": "231 * 0.0254^3" },
+    { "symbol": "qt (US)", "name": { "en": "US quart", "pl": "kwarta amerykańska" }, "factor": "231 * 0.0254^3 / 4" },
+    { "symbol": "pt (US)", "name": { "en": "US pint", "pl": "pinta amerykańska" }, "factor": "231 * 0.0254^3 / 8" },
+    { "symbol": "cup (US)", "name": { "en": "US cup", "pl": "szklanka amerykańska" }, "factor": "231 * 0.0254^3 / 16" },
+    { "symbol": "fl oz (US)", "name": { "en": "US fluid ounce", "pl": "uncja płynu amerykańska" }, "factor": "231 * 0.0254^3 / 128" },
+    { "symbol": "tbsp (US)", "name": { "en": "US tablespoon", "pl": "łyżka stołowa amerykańska" }, "factor": "231 * 0.0254^3 / 256" },
+    { "symbol": "tsp (US)", "name": { "en": "US teaspoon", "pl": "łyżeczka amerykańska" }, "factor": "231 * 0.0254^3 / 768" },
+    { "symbol": "gal (UK)", "name": { "en": "imperial gallon", "pl": "galon angielski" }, "factor": 0.00454609 },
+    { "symbol": "pt (UK)", "name": { "en": "imperial pint", "pl": "pinta angielska" }, "factor": "0.00454609 / 8" },
+    { "symbol": "fl oz (UK)", "name": { "en": "imperial fluid ounce", "pl": "uncja płynu angielska" }, "factor": "0.00454609 / 160" },
+    { "symbol": "bbl", "name": { "en": "oil barrel", "pl": "baryłka ropy" }, "factor": "42 * 231 * 0.0254^3" },
+    { "symbol": "yd³", "name": { "en": "cubic yard", "pl": "jard sześcienny" }, "factor": "0.9144^3" },
+    { "symbol": "ft³", "name": { "en": "cubic foot", "pl": "stopa sześcienna" }, "factor": "0.3048^3" },
+    { "symbol": "in³", "name": { "en": "cubic inch", "pl": "cal sześcienny" }, "factor": "0.0254^3" }
+  ]
+}

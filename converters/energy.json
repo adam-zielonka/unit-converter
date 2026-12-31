@@ -1,0 +1,20 @@
+{
+  "format": 2,
+  "name": { "en": "Energy", "pl": "Energia" },
+  "icon": "energy",
+  "base": "J",
+  "defaults": ["kcal", "kJ"],
+  "units": [
+    { "symbol": "J", "name": { "en": "joule", "pl": "dżul" }, "prefixes": ["k", "M", "G"] },
+    { "symbol": "Wh", "name": { "en": "watt-hour", "pl": "watogodzina" }, "factor": 3600, "prefixes": ["k", "M", "G"] },
+    { "symbol": "cal", "name": { "en": "calorie", "pl": "kaloria" }, "factor": 4.184, "prefixes": ["k"] },
+    {
+      "symbol": "BTU",
+      "name": { "en": "British thermal unit (IT)", "pl": "brytyjska jednostka ciepła (IT)" },
+      "factor": 1055.05585262
+    },
+    { "symbol": "eV", "name": { "en": "electronvolt", "pl": "elektronowolt" }, "factor": 1.602176634e-19, "prefixes": ["k", "M", "G"] },
+    { "symbol": "ft·lbf", "name": { "en": "foot-pound force", "pl": "stopofunt-siła" }, "factor": "0.3048 * 0.45359237 * 9.80665" },
+    { "symbol": "erg", "name": { "en": "erg", "pl": "erg" }, "factor": 1e-7 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "name": { "en": "Force", "pl": "Siła" },
+  "icon": "force",
+  "base": "N",
+  "defaults": ["N", "kgf"],
+  "order": ["mN", "N", "kN", "MN"],
+  "units": [
+    { "symbol": "N", "name": { "en": "newton", "pl": "niuton" }, "prefixes": ["m", "k", "M"] },
+    { "symbol": "kgf", "name": { "en": "kilogram-force", "pl": "kilogram-siła" }, "factor": 9.80665 },
+    { "symbol": "lbf", "name": { "en": "pound-force", "pl": "funt-siła" }, "factor": "0.45359237 * 9.80665" },
+    { "symbol": "pdl", "name": { "en": "poundal", "pl": "funtal" }, "factor": "0.45359237 * 0.3048" },
+    { "symbol": "dyn", "name": { "en": "dyne", "pl": "dyna" }, "factor": 1e-5 }
+  ]
+}

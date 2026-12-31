@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "name": { "en": "Area", "pl": "Powierzchnia" },
+  "icon": "area",
+  "base": "m²",
+  "defaults": ["m²", "ft²"],
+  "order": ["km²", "ha", "a", "m²", "dm²", "cm²", "mm²", "µm²"],
+  "units": [
+    {
+      "symbol": "m²",
+      "name": { "en": "square {prefix}meter", "pl": "{prefix}metr kwadratowy" },
+      "prefixes": ["k", "d", "c", "m", "µ"],
+      "prefixPower": 2
+    },
+    { "symbol": "ha", "name": { "en": "hectare", "pl": "hektar" }, "factor": 10000 },
+    { "symbol": "a", "name": { "en": "are", "pl": "ar" }, "factor": 100 },
+    { "symbol": "mi²", "name": { "en": "square mile", "pl": "mila kwadratowa" }, "factor": "1609.344^2" },
+    { "symbol": "ac", "name": { "en": "acre", "pl": "akr" }, "factor": 4046.8564224 },
+    { "symbol": "yd²", "name": { "en": "square yard", "pl": "jard kwadratowy" }, "factor": "0.9144^2" },
+    { "symbol": "ft²", "name": { "en": "square foot", "pl": "stopa kwadratowa" }, "factor": "0.3048^2" },
+    { "symbol": "in²", "name": { "en": "square inch", "pl": "cal kwadratowy" }, "factor": "0.0254^2" },
+    { "symbol": "nmi²", "name": { "en": "square nautical mile", "pl": "mila morska kwadratowa" }, "factor": "1852^2" }
+  ]
+}

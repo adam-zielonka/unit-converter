@@ -1,0 +1,21 @@
+{
+  "format": 2,
+  "name": { "en": "Fuel consumption", "pl": "Zużycie paliwa" },
+  "icon": "fuel",
+  "base": "l/100km",
+  "defaults": ["l/100km", "mpg (US)"],
+  "units": [
+    { "symbol": "l/100km", "name": { "en": "liter per 100 kilometers", "pl": "litr na 100 kilometrów" } },
+    { "symbol": "km/l", "name": { "en": "kilometer per liter", "pl": "kilometr na litr" }, "formula": "l/100km = 100 / km/l" },
+    {
+      "symbol": "mpg (US)",
+      "name": { "en": "mile per US gallon", "pl": "mila na galon amerykański" },
+      "formula": "100 * (231 * 0.0254^3 * 1000) / 1.609344 / x"
+    },
+    {
+      "symbol": "mpg (UK)",
+      "name": { "en": "mile per imperial gallon", "pl": "mila na galon angielski" },
+      "formula": "100 * 4.54609 / 1.609344 / x"
+    }
+  ]
+}

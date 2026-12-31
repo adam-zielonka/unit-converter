@@ -1,5 +1,0 @@
-<resources>
-    <string name="app_name" translatable="false">ItemsView</string>
-    <string name="dialog_save">Save</string>
-    <string name="dialog_cancel">Cancel</string>
-</resources>
