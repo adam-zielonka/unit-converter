@@ -87,17 +87,96 @@ fun converterIcon(name: String?): ImageVector = when (name) {
     "speed" -> AppIcons.Speed
     "time" -> AppIcons.Schedule
     "data" -> AppIcons.Database
-    "data-rate" -> AppIcons.NetworkCheck
     "power" -> AppIcons.Bolt
-    "energy" -> AppIcons.BatteryChargingFull
     "pressure" -> AppIcons.Compress
+    "energy" -> AppIcons.BatteryChargingFull
     "force" -> AppIcons.FitnessCenter
     "angle" -> AppIcons.Architecture
     "frequency" -> AppIcons.GraphicEq
+    "data-rate" -> AppIcons.NetworkCheck
     "fuel" -> AppIcons.LocalGasStation
     "science" -> AppIcons.Science
-    "kitchen" -> AppIcons.Restaurant
+    "electricity" -> AppIcons.Power
+    "light" -> AppIcons.Lightbulb
+    "sound" -> AppIcons.VolumeUp
+    "music" -> AppIcons.MusicNote
+    "flow" -> AppIcons.Water
+    "humidity" -> AppIcons.HumidityPercentage
+    "weight" -> AppIcons.Weight
+    "height" -> AppIcons.Height
+    "geometry" -> AppIcons.SquareFoot
+    "cube" -> AppIcons.DeployedCode
+    "shapes" -> AppIcons.Category
+    "calculator" -> AppIcons.Calculate
+    "percent" -> AppIcons.Percent
+    "microscope" -> AppIcons.Biotech
+    "rocket" -> AppIcons.RocketLaunch
+    "planet" -> AppIcons.Planet
+    "earth" -> AppIcons.Public
+    "gear" -> AppIcons.Settings
+    "tools" -> AppIcons.Build
+    "chip" -> AppIcons.Memory
+    "screen" -> AppIcons.DesktopWindows
+    "wireless" -> AppIcons.Wifi
+    "text" -> AppIcons.TextFields
+    "paper" -> AppIcons.Description
+    "camera" -> AppIcons.PhotoCamera
+    "color" -> AppIcons.Palette
+    "sun" -> AppIcons.LightMode
+    "cloud" -> AppIcons.Cloud
+    "snow" -> AppIcons.AcUnit
+    "fire" -> AppIcons.LocalFireDepartment
+    "wind" -> AppIcons.Air
+    "solar" -> AppIcons.SolarPower
+    "leaf" -> AppIcons.Eco
+    "tree" -> AppIcons.Park
+    "mountain" -> AppIcons.Landscape
+    "farm" -> AppIcons.Agriculture
+    "pet" -> AppIcons.Pets
+    "barrel" -> AppIcons.OilBarrel
+    "plane" -> AppIcons.Flight
+    "car" -> AppIcons.DirectionsCar
+    "charging" -> AppIcons.EvStation
+    "boat" -> AppIcons.Sailing
+    "anchor" -> AppIcons.Anchor
+    "train" -> AppIcons.Train
+    "bicycle" -> AppIcons.DirectionsBike
+    "truck" -> AppIcons.LocalShipping
+    "map" -> AppIcons.Map
+    "compass" -> AppIcons.Explore
+    "running" -> AppIcons.DirectionsRun
+    "ball" -> AppIcons.SportsSoccer
+    "heart" -> AppIcons.Favorite
+    "pulse" -> AppIcons.Cardiology
+    "medicine" -> AppIcons.Pill
+    "syringe" -> AppIcons.Syringe
+    "blood" -> AppIcons.Bloodtype
+    "baby" -> AppIcons.ChildCare
+    "eye" -> AppIcons.Visibility
+    "person" -> AppIcons.Person
+    "shoe" -> AppIcons.Steps
+    "home" -> AppIcons.Home
+    "building" -> AppIcons.Apartment
+    "clothing" -> AppIcons.Checkroom
+    "diamond" -> AppIcons.Diamond
     "money" -> AppIcons.Payments
+    "shopping" -> AppIcons.ShoppingCart
+    "savings" -> AppIcons.Savings
+    "exchange" -> AppIcons.CurrencyExchange
+    "work" -> AppIcons.Work
+    "school" -> AppIcons.School
+    "book" -> AppIcons.MenuBook
+    "game" -> AppIcons.SportsEsports
+    "calendar" -> AppIcons.CalendarMonth
+    "timer" -> AppIcons.Timer
+    "box" -> AppIcons.Package2
+    "kitchen" -> AppIcons.Restaurant
+    "cooking" -> AppIcons.Skillet
+    "coffee" -> AppIcons.LocalCafe
+    "drink" -> AppIcons.LocalBar
+    "glass" -> AppIcons.WaterFull
+    "cake" -> AppIcons.Cake
+    "fruit" -> AppIcons.Nutrition
     "star" -> AppIcons.Star
     else -> AppIcons.SwapHoriz
 }

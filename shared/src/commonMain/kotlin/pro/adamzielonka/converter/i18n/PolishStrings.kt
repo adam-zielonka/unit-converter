@@ -112,6 +112,8 @@ object PolishStrings : Strings {
     override val addLanguage = "Dodaj język"
     override val languageCodeLabel = "Kod języka, np. de"
     override val icon = "Ikona"
+    override val moreIcons = "Więcej ikon"
+    override val fewerIcons = "Mniej ikon"
     override val units = "Jednostki"
     override val addUnit = "Dodaj jednostkę"
     override val unitOrder = "Kolejność jednostek"
