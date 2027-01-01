@@ -112,7 +112,7 @@ object TurkishStrings : Strings {
     override val defaultUnits = "Başlangıçta gösterilen birimler"
     override val firstUnit = "Birinci birim"
     override val secondUnit = "İkinci birim"
-    override val editAsJson = "JSON olarak düzenle"
+    override fun editAs(format: String) = "${format} olarak düzenle"
     override val apply = "Uygula"
     override val discardChangesTitle = "Değişiklikler silinsin mi?"
     override val discardChangesText = "Bu dönüştürücüde yaptığınız değişiklikler henüz kaydedilmedi."

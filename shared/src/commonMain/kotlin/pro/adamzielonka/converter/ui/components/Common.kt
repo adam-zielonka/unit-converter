@@ -12,6 +12,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -284,6 +287,24 @@ fun Group(modifier: Modifier = Modifier, content: @Composable androidx.compose.f
         modifier = modifier.fillMaxWidth(),
     ) {
         androidx.compose.foundation.layout.Column(Modifier.padding(vertical = 8.dp), content = content)
+    }
+}
+
+/** A row of options of which exactly one is chosen. */
+@Composable
+fun <T> Choice(options: List<T>, selected: T, label: (T) -> String, tag: (T) -> String, onSelect: (T) -> Unit) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        options.forEachIndexed { index, option ->
+            SegmentedButton(
+                selected = option == selected,
+                onClick = { onSelect(option) },
+                shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                icon = {},
+                modifier = Modifier.testTag(tag(option)),
+            ) {
+                Text(label(option), maxLines = 1)
+            }
+        }
     }
 }
 

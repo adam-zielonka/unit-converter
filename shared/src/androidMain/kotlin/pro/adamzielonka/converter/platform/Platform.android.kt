@@ -49,8 +49,8 @@ actual fun rememberFileOpener(onResult: (FileResult) -> Unit): () -> Unit {
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) callback.value(readText(context, uri))
     }
-    // Some file managers label JSON files as plain text or as unknown binary data.
-    return { launcher.launch(arrayOf("application/json", "text/*", "application/octet-stream")) }
+    // Some file managers label JSON and YAML files as plain text or as unknown binary data.
+    return { launcher.launch(arrayOf("application/json", "application/yaml", "application/x-yaml", "text/*", "application/octet-stream")) }
 }
 
 private fun readText(context: Context, uri: Uri): FileResult = try {

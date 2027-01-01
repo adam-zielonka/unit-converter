@@ -45,16 +45,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import pro.adamzielonka.converter.AppViewModel
 import pro.adamzielonka.converter.EditorState
 import pro.adamzielonka.converter.core.model.Converter
-import pro.adamzielonka.converter.core.model.ConverterDefinition
-import pro.adamzielonka.converter.core.model.ConverterFileException
 import pro.adamzielonka.converter.core.model.ConverterIcons
-import pro.adamzielonka.converter.core.model.ConverterJson
 import pro.adamzielonka.converter.core.model.ConverterUnit
 import pro.adamzielonka.converter.core.model.UnitDefinition
 import pro.adamzielonka.converter.i18n.LocalStrings
@@ -74,7 +70,7 @@ private sealed interface EditorDialog {
     /** [index] is null for a unit that is being added. */
     data class Unit(val index: Int?) : EditorDialog
     data object Order : EditorDialog
-    data object Json : EditorDialog
+    data object Text : EditorDialog
     data object Language : EditorDialog
     data object Discard : EditorDialog
 }
@@ -97,7 +93,7 @@ fun EditorScreen(viewModel: AppViewModel) {
         backIcon = AppIcons.Close,
         backDescription = strings.close,
         actions = {
-            AppIconButton(AppIcons.Code, strings.editAsJson, { dialog = EditorDialog.Json }, Modifier.testTag("edit-json"))
+            AppIconButton(AppIcons.Code, strings.editAs(viewModel.settings.textFormat.label), { dialog = EditorDialog.Text }, Modifier.testTag("edit-json"))
             Button(
                 onClick = { viewModel.saveDraft() },
                 enabled = editor.canSave,
@@ -204,10 +200,12 @@ fun EditorScreen(viewModel: AppViewModel) {
                 onDismiss = { dialog = null },
             )
         }
-        EditorDialog.Json -> JsonDialog(
+        EditorDialog.Text -> TextDialog(
             definition = draft,
-            onApply = { updated ->
-                viewModel.updateDraft { updated.withLanguage(language) }
+            initialFormat = viewModel.settings.textFormat,
+            onFormat = { viewModel.update(viewModel.settings.copy(textFormat = it)) },
+            onApply = { definition ->
+                viewModel.updateDraft { definition.withLanguage(language) }
                 dialog = null
             },
             onDismiss = { dialog = null },
@@ -394,39 +392,6 @@ private fun OrderDialog(units: List<ConverterUnit>, language: String, onApply: (
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun JsonDialog(definition: ConverterDefinition, onApply: (ConverterDefinition) -> Unit, onDismiss: () -> Unit) {
-    val strings = LocalStrings.current
-    var text by remember { mutableStateOf(ConverterJson.encode(definition)) }
-    var error by remember { mutableStateOf<String?>(null) }
-    FormDialog(
-        title = strings.editAsJson,
-        onDismiss = onDismiss,
-        confirmText = strings.apply,
-        onConfirm = {
-            try {
-                onApply(ConverterJson.decodeUnchecked(text))
-            } catch (exception: ConverterFileException) {
-                error = strings.fileError(exception.error)
-            }
-        },
-        dismissText = strings.cancel,
-        scrollable = false,
-    ) {
-        OutlinedTextField(
-            value = text,
-            onValueChange = {
-                text = it
-                error = null
-            },
-            textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-            isError = error != null,
-            supportingText = error?.let { message -> { Text(message) } },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp, max = 420.dp).testTag("json"),
-        )
     }
 }
 

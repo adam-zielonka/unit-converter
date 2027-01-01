@@ -112,7 +112,7 @@ object SwedishStrings : Strings {
     override val defaultUnits = "Enheter som visas först"
     override val firstUnit = "Första enheten"
     override val secondUnit = "Andra enheten"
-    override val editAsJson = "Redigera som JSON"
+    override fun editAs(format: String) = "Redigera som ${format}"
     override val apply = "Verkställ"
     override val discardChangesTitle = "Förkasta ändringarna?"
     override val discardChangesText = "Dina ändringar i den här omvandlaren har inte sparats än."

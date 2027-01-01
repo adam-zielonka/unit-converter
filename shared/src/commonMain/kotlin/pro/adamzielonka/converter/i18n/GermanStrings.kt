@@ -112,7 +112,7 @@ object GermanStrings : Strings {
     override val defaultUnits = "Anfangs angezeigte Einheiten"
     override val firstUnit = "Erste Einheit"
     override val secondUnit = "Zweite Einheit"
-    override val editAsJson = "Als JSON bearbeiten"
+    override fun editAs(format: String) = "Als ${format} bearbeiten"
     override val apply = "Übernehmen"
     override val discardChangesTitle = "Änderungen verwerfen?"
     override val discardChangesText = "Deine Änderungen an diesem Umrechner sind noch nicht gespeichert."

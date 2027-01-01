@@ -23,9 +23,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,6 +47,7 @@ import pro.adamzielonka.converter.i18n.LocalStrings
 import pro.adamzielonka.converter.i18n.Strings
 import pro.adamzielonka.converter.platform.dynamicColorAvailable
 import pro.adamzielonka.converter.ui.components.CenteredContent
+import pro.adamzielonka.converter.ui.components.Choice
 import pro.adamzielonka.converter.ui.components.Group
 import pro.adamzielonka.converter.ui.components.SectionTitle
 import pro.adamzielonka.converter.ui.components.SubScreen
@@ -179,23 +177,6 @@ private fun Setting(title: String, value: String? = null, content: @Composable (
             }
         }
         content()
-    }
-}
-
-@Composable
-private fun <T> Choice(options: List<T>, selected: T, label: (T) -> String, tag: (T) -> String, onSelect: (T) -> Unit) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        options.forEachIndexed { index, option ->
-            SegmentedButton(
-                selected = option == selected,
-                onClick = { onSelect(option) },
-                shape = SegmentedButtonDefaults.itemShape(index, options.size),
-                icon = {},
-                modifier = Modifier.testTag(tag(option)),
-            ) {
-                Text(label(option), maxLines = 1)
-            }
-        }
     }
 }
 

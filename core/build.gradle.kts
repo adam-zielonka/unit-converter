@@ -90,6 +90,7 @@ kotlin {
             dependencies {
                 implementation(libs.bignum)
                 implementation(libs.kotlinx.serialization.json)
+                implementation(libs.snakeyaml.engine.kmp)
             }
         }
         commonTest.dependencies {

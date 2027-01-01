@@ -112,7 +112,7 @@ object JapaneseStrings : Strings {
     override val defaultUnits = "最初に表示する単位"
     override val firstUnit = "1つ目の単位"
     override val secondUnit = "2つ目の単位"
-    override val editAsJson = "JSONとして編集"
+    override fun editAs(format: String) = "${format}として編集"
     override val apply = "適用"
     override val discardChangesTitle = "変更を破棄しますか？"
     override val discardChangesText = "このコンバーターに加えた変更はまだ保存されていません。"

@@ -120,7 +120,7 @@ object PolishStrings : Strings {
     override val defaultUnits = "Jednostki pokazywane na początku"
     override val firstUnit = "Pierwsza jednostka"
     override val secondUnit = "Druga jednostka"
-    override val editAsJson = "Edytuj jako JSON"
+    override fun editAs(format: String) = "Edytuj jako ${format}"
     override val apply = "Zastosuj"
     override val discardChangesTitle = "Odrzucić zmiany?"
     override val discardChangesText = "Zmiany w tym przeliczniku nie zostały jeszcze zapisane."

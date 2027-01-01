@@ -20,7 +20,7 @@ Exact unit conversions with converters you can edit. One app for Android and for
 - **Exact results.** Numbers are fractions of arbitrary size, not floating point: 1 ft is 12 in, not 12.000000000000002. A result is rounded only for display, and then it is marked with `≈`.
 - **16 converters, 193 units**: length, area, volume, mass, temperature, speed, time, data, data transfer rate, power, energy, pressure, force, angle, frequency and fuel consumption.
 - **16 languages**: Czech, German, English, Spanish, French, Italian, Dutch, Polish, Portuguese, Slovak, Swedish, Turkish, Ukrainian, Japanese, Simplified Chinese and Korean, for the interface and for every unit name. See [Translating](docs/translating.md).
-- **Your own converters.** Add a unit by its factor ("1 ft in m: 0.3048") or by a formula as you would write it (`°C = (°F - 32) * 5/9`). The app checks it while you type. Converters are plain [JSON files](docs/converter-format.md) that can be exported and imported.
+- **Your own converters.** Add a unit by its factor ("1 ft in m: 0.3048") or by a formula as you would write it (`°C = (°F - 32) * 5/9`). The app checks it while you type. Converters are plain [JSON files](docs/converter-format.md) that can be exported and imported; the editor shows them with colored syntax, as JSON or as YAML.
 - **Type on either side**, see the value in every unit at once, search units, copy results, use a hardware keyboard.
 - **Light and dark themes**, wallpaper colors on Android 12 and newer, layouts from phones to desktop browsers.
 - **Private.** No accounts, nothing leaves the device. The Android app has no permissions and no network access; the web version loads only its own files, except that characters its font lacks (Japanese, Chinese, Korean, emoji) are fetched from Google Fonts when first shown.
@@ -76,7 +76,7 @@ and checks a conversion end to end. CI runs it on Android 7.0 and Android 15.
 
 ## Releases
 
-The version is `app.version` in [`gradle.properties`](gradle.properties), for example `2.0.0`, `2.0.0-beta.3` or `2.0.0-rc.1`.
+The version is `app.version` in [`gradle.properties`](gradle.properties), for example `2.0.0`, `2.0.0-beta.4` or `2.0.0-rc.1`.
 To publish it:
 
 1. Set `app.version` and add a section for it to [`CHANGELOG.md`](CHANGELOG.md).
@@ -100,6 +100,7 @@ install updates. Signing secrets are only used for tag builds; other builds sign
 Icons are [Material Symbols](https://fonts.google.com/icons) by Google, licensed under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The color palettes are generated with
 [Material Color Utilities](https://github.com/material-foundation/material-color-utilities).
+YAML is read and written by [snakeyaml-engine-kmp](https://github.com/krzema12/snakeyaml-engine-kmp) (Apache License 2.0).
 
 ## License
 

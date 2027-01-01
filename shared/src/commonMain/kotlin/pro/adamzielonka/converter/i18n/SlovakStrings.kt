@@ -120,7 +120,7 @@ object SlovakStrings : Strings {
     override val defaultUnits = "Jednotky zobrazené na začiatku"
     override val firstUnit = "Prvá jednotka"
     override val secondUnit = "Druhá jednotka"
-    override val editAsJson = "Upraviť ako JSON"
+    override fun editAs(format: String) = "Upraviť ako ${format}"
     override val apply = "Použiť"
     override val discardChangesTitle = "Zahodiť zmeny?"
     override val discardChangesText = "Zmeny v tomto prevodníku ešte nie sú uložené."

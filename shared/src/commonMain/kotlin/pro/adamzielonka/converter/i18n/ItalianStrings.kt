@@ -113,7 +113,7 @@ object ItalianStrings : Strings {
     override val defaultUnits = "Unità mostrate all'inizio"
     override val firstUnit = "Prima unità"
     override val secondUnit = "Seconda unità"
-    override val editAsJson = "Modifica come JSON"
+    override fun editAs(format: String) = "Modifica come ${format}"
     override val apply = "Applica"
     override val discardChangesTitle = "Scartare le modifiche?"
     override val discardChangesText = "Le modifiche a questo convertitore non sono ancora state salvate."
