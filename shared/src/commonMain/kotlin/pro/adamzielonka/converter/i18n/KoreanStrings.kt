@@ -31,7 +31,7 @@ object KoreanStrings : Strings {
     override val swapUnits = "단위 서로 바꾸기"
     override val copyResult = "결과 복사"
     override fun copied(text: String) = "${text} 복사됨"
-    override val undefinedResult = "정의되지 않음"
+    override val infinity = "무한대"
     override val approximately = "약"
     override val keyBackspace = "마지막 자리 지우기"
     override val keyClear = "모두 지우기"

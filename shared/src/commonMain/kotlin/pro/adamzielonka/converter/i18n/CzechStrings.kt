@@ -31,7 +31,7 @@ object CzechStrings : Strings {
     override val swapUnits = "Prohodit jednotky"
     override val copyResult = "Kopírovat výsledek"
     override fun copied(text: String) = "Zkopírováno: ${text}"
-    override val undefinedResult = "Nedefinováno"
+    override val infinity = "Nekonečno"
     override val approximately = "přibližně"
     override val keyBackspace = "Smazat poslední číslici"
     override val keyClear = "Vymazat"

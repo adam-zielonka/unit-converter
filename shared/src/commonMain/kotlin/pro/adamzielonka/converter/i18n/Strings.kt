@@ -37,7 +37,8 @@ interface Strings {
     val swapUnits: String
     val copyResult: String
     fun copied(text: String): String
-    val undefinedResult: String
+    /** How a screen reader says `∞`, the result at a value where the conversion divides by zero. */
+    val infinity: String
     val approximately: String
     val keyBackspace: String
     val keyClear: String

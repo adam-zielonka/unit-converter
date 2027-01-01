@@ -33,7 +33,7 @@ class Converter internal constructor(
     fun indexOf(symbol: String): Int = units.indexOfFirst { it.symbol == symbol }
 
     /**
-     * Returns null when the result is undefined, e.g. 0 mpg in l/100 km.
+     * Returns null where the conversion divides by zero, e.g. 0 mpg in l/100 km; the interface shows it as infinity.
      *
      * The two relations are combined before the value is applied, so a value that is undefined
      * only in the base unit still converts: 0 km/l is 0 mpg although neither has a value in l/100 km.

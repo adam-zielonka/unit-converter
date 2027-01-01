@@ -31,7 +31,7 @@ object DutchStrings : Strings {
     override val swapUnits = "Eenheden omwisselen"
     override val copyResult = "Resultaat kopiëren"
     override fun copied(text: String) = "${text} gekopieerd"
-    override val undefinedResult = "Niet gedefinieerd"
+    override val infinity = "Oneindig"
     override val approximately = "ongeveer"
     override val keyBackspace = "Laatste cijfer wissen"
     override val keyClear = "Wissen"

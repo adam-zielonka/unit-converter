@@ -71,7 +71,7 @@ class Conversion(
     /** Whether the keypad edits the upper value; the other one shows the result. */
     val topIsInput: Boolean,
     val inputText: String,
-    /** Null when the conversion is undefined for the typed value. */
+    /** Null when the conversion divides by zero for the typed value, which is shown as infinity. */
     val result: FormattedNumber?,
 ) {
     val input: ConverterUnit get() = if (topIsInput) top else bottom

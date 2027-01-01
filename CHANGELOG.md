@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0-beta.5 - 2027-01-01
+
+- A conversion that divides by zero shows `∞` instead of the words "Not defined": 0 l/100 km is infinitely many miles per gallon. This is what the fuel consumption converter shows before a number is typed.
+
 ## 2.0.0-beta.4 - 2027-01-01
 
 - The text of a converter is shown with colored syntax: keys, texts, numbers and comments are told apart at a glance.

@@ -223,6 +223,12 @@ fun AppLogo(modifier: Modifier = Modifier) {
 }
 
 /**
+ * What a conversion shows at the value where it divides by zero: 0 l/100 km is infinitely many
+ * miles per gallon.
+ */
+const val INFINITY = "∞"
+
+/**
  * Prepares a formatted number for display: an exponent written with superscript characters
  * (`×10⁻¹²`) is drawn with raised ordinary digits, because not every font has those characters.
  */

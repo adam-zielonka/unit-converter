@@ -31,7 +31,7 @@ object SpanishStrings : Strings {
     override val swapUnits = "Intercambiar unidades"
     override val copyResult = "Copiar resultado"
     override fun copied(text: String) = "Copiado: ${text}"
-    override val undefinedResult = "No definido"
+    override val infinity = "Infinito"
     override val approximately = "aproximadamente"
     override val keyBackspace = "Borrar la última cifra"
     override val keyClear = "Borrar todo"
