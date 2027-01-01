@@ -103,6 +103,8 @@ interface Strings {
     val addLanguage: String
     val languageCodeLabel: String
     val icon: String
+    val moreIcons: String
+    val fewerIcons: String
     val units: String
     val addUnit: String
     val unitOrder: String

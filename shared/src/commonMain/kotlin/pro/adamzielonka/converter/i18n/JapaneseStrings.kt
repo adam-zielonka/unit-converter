@@ -104,6 +104,8 @@ object JapaneseStrings : Strings {
     override val addLanguage = "言語を追加"
     override val languageCodeLabel = "言語コード（例：de）"
     override val icon = "アイコン"
+    override val moreIcons = "アイコンをもっと見る"
+    override val fewerIcons = "アイコンを折りたたむ"
     override val units = "単位"
     override val addUnit = "単位を追加"
     override val unitOrder = "単位の並び順"

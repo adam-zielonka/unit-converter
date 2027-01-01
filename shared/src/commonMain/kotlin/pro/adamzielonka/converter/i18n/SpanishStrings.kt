@@ -104,6 +104,8 @@ object SpanishStrings : Strings {
     override val addLanguage = "Añadir idioma"
     override val languageCodeLabel = "Código de idioma, p. ej., pt"
     override val icon = "Icono"
+    override val moreIcons = "Más iconos"
+    override val fewerIcons = "Menos iconos"
     override val units = "Unidades"
     override val addUnit = "Añadir unidad"
     override val unitOrder = "Orden de las unidades"

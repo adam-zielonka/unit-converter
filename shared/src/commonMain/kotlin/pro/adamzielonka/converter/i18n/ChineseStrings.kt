@@ -104,6 +104,8 @@ object ChineseStrings : Strings {
     override val addLanguage = "添加语言"
     override val languageCodeLabel = "语言代码，例如 de"
     override val icon = "图标"
+    override val moreIcons = "更多图标"
+    override val fewerIcons = "收起图标"
     override val units = "单位"
     override val addUnit = "添加单位"
     override val unitOrder = "单位顺序"

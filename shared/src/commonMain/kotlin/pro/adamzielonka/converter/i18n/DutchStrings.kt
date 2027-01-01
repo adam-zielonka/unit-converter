@@ -104,6 +104,8 @@ object DutchStrings : Strings {
     override val addLanguage = "Taal toevoegen"
     override val languageCodeLabel = "Taalcode, bijv. de"
     override val icon = "Pictogram"
+    override val moreIcons = "Meer pictogrammen"
+    override val fewerIcons = "Minder pictogrammen"
     override val units = "Eenheden"
     override val addUnit = "Eenheid toevoegen"
     override val unitOrder = "Volgorde van de eenheden"

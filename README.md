@@ -76,7 +76,7 @@ and checks a conversion end to end. CI runs it on Android 7.0 and Android 15.
 
 ## Releases
 
-The version is `app.version` in [`gradle.properties`](gradle.properties), for example `2.0.0`, `2.0.0-beta.2` or `2.0.0-rc.1`.
+The version is `app.version` in [`gradle.properties`](gradle.properties), for example `2.0.0`, `2.0.0-beta.3` or `2.0.0-rc.1`.
 To publish it:
 
 1. Set `app.version` and add a section for it to [`CHANGELOG.md`](CHANGELOG.md).

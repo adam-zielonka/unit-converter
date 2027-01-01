@@ -21,8 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
@@ -44,12 +42,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -58,6 +53,7 @@ import pro.adamzielonka.converter.EditorState
 import pro.adamzielonka.converter.core.model.Converter
 import pro.adamzielonka.converter.core.model.ConverterDefinition
 import pro.adamzielonka.converter.core.model.ConverterFileException
+import pro.adamzielonka.converter.core.model.ConverterIcons
 import pro.adamzielonka.converter.core.model.ConverterJson
 import pro.adamzielonka.converter.core.model.ConverterUnit
 import pro.adamzielonka.converter.core.model.UnitDefinition
@@ -67,12 +63,10 @@ import pro.adamzielonka.converter.platform.PlatformBackHandler
 import pro.adamzielonka.converter.ui.components.AppIconButton
 import pro.adamzielonka.converter.ui.components.CenteredContent
 import pro.adamzielonka.converter.ui.components.ConfirmDialog
-import pro.adamzielonka.converter.ui.components.ConverterBadge
 import pro.adamzielonka.converter.ui.components.FormDialog
 import pro.adamzielonka.converter.ui.components.Group
 import pro.adamzielonka.converter.ui.components.SectionTitle
 import pro.adamzielonka.converter.ui.components.SubScreen
-import pro.adamzielonka.converter.ui.components.selectableIcons
 import pro.adamzielonka.converter.ui.icons.AppIcons
 
 /** A dialog opened from the editor. */
@@ -145,21 +139,7 @@ fun EditorScreen(viewModel: AppViewModel) {
                 }
 
                 SectionTitle(strings.icon)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (icon in selectableIcons) {
-                        val selected = (draft.icon ?: selectableIcons.last()) == icon
-                        ConverterBadge(
-                            icon,
-                            selected = selected,
-                            size = 44.dp,
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .selectable(selected, role = Role.RadioButton) { viewModel.updateDraft { it.copy(icon = icon) } }
-                                .testTag("icon-$icon")
-                                .semantics { contentDescription = icon },
-                        )
-                    }
-                }
+                IconPicker(draft.icon ?: ConverterIcons.GENERIC, strings) { icon -> viewModel.updateDraft { it.copy(icon = icon) } }
 
                 SectionTitle(strings.units)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

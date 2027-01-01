@@ -120,6 +120,8 @@ object UkrainianStrings : Strings {
     override val addLanguage = "Додати мову"
     override val languageCodeLabel = "Код мови, напр. de"
     override val icon = "Значок"
+    override val moreIcons = "Більше значків"
+    override val fewerIcons = "Менше значків"
     override val units = "Одиниці"
     override val addUnit = "Додати одиницю"
     override val unitOrder = "Порядок одиниць"

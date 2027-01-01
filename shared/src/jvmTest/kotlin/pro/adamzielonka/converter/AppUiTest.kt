@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
@@ -292,7 +293,20 @@ class AppUiTest {
         onNodeWithTag("save").assertIsNotEnabled()
 
         onNodeWithTag("converter-name").performTextInput("Typography")
+        // Only two rows of icons are shown at first. The rest can be shown and hidden again.
+        onNodeWithTag("icon-generic").assertIsSelected()
+        onNodeWithTag("icon-science").assertDoesNotExist()
+        onNodeWithTag("icons-toggle").performScrollTo().assertContentDescriptionEquals("More icons").performClick()
+        onNodeWithTag("icon-science").assertExists()
+        onNodeWithTag("icons-toggle").performScrollTo().assertContentDescriptionEquals("Fewer icons").performClick()
+        onNodeWithTag("icon-science").assertDoesNotExist()
+
+        // Choosing an icon hides the rest, and the chosen one stays in view.
+        onNodeWithTag("icons-toggle").performScrollTo().performClick()
         onNodeWithTag("icon-science").performScrollTo().performClick()
+        onNodeWithTag("icons-toggle").performScrollTo().assertContentDescriptionEquals("More icons")
+        onNodeWithTag("icon-science").assertIsSelected()
+        onNodeWithTag("icon-generic").assertDoesNotExist()
 
         // The first unit becomes the base unit.
         onNodeWithTag("add-unit").performScrollTo().performClick()
@@ -316,6 +330,7 @@ class AppUiTest {
 
         val entry = assertNotNull(viewModel.library.entries.firstOrNull { it.converter.name.get("en") == "Typography" })
         assertEquals(listOf("pt", "pc"), entry.converter.units.map { it.symbol })
+        assertEquals("science", entry.converter.definition.icon)
         assertEquals(entry.id, viewModel.entry?.id)
         onNodeWithTag("back").performClick()
         waitForIdle()

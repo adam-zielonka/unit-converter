@@ -104,6 +104,8 @@ object SwedishStrings : Strings {
     override val addLanguage = "Lägg till språk"
     override val languageCodeLabel = "Språkkod, t.ex. de"
     override val icon = "Ikon"
+    override val moreIcons = "Fler ikoner"
+    override val fewerIcons = "Färre ikoner"
     override val units = "Enheter"
     override val addUnit = "Lägg till enhet"
     override val unitOrder = "Enheternas ordning"

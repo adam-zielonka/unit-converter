@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0-beta.3 - 2027-01-01
+
+- 79 more icons for your own converters, 100 in all: electricity, light, sound, weather, travel, sport, health, money, food and more. The names are listed in [the file format](docs/converter-format.md#icons).
+- The editor shows two rows of icons and the rest on request, so the list of units stays close.
+
 ## 2.0.0-beta.2 - 2026-12-31
 
 - Fourteen more languages: Czech, German, Spanish, French, Italian, Dutch, Portuguese, Slovak, Swedish, Turkish, Ukrainian, Japanese, Simplified Chinese and Korean. The interface and the names of all 193 built-in units are translated; the language follows the system and can be changed in the settings. These translations were made with the help of an AI model, see [Translating](docs/translating.md) for how to correct them.

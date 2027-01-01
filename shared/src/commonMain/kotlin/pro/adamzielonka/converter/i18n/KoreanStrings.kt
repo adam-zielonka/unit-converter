@@ -104,6 +104,8 @@ object KoreanStrings : Strings {
     override val addLanguage = "언어 추가"
     override val languageCodeLabel = "언어 코드(예: de)"
     override val icon = "아이콘"
+    override val moreIcons = "아이콘 더보기"
+    override val fewerIcons = "아이콘 접기"
     override val units = "단위"
     override val addUnit = "단위 추가"
     override val unitOrder = "단위 순서"

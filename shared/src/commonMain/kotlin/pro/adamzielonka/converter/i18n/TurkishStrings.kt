@@ -104,6 +104,8 @@ object TurkishStrings : Strings {
     override val addLanguage = "Dil ekle"
     override val languageCodeLabel = "Dil kodu, ör. fr"
     override val icon = "Simge"
+    override val moreIcons = "Daha fazla simge"
+    override val fewerIcons = "Daha az simge"
     override val units = "Birimler"
     override val addUnit = "Birim ekle"
     override val unitOrder = "Birim sırası"

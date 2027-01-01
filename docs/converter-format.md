@@ -39,11 +39,26 @@ A file may be up to 1 MB.
 | `format` | yes | Always `2`. |
 | `name` | yes | Name of the converter: a [text](#texts). |
 | `units` | yes | List of [units](#unit), at least one. |
-| `icon` | no | One of `length`, `area`, `volume`, `mass`, `temperature`, `speed`, `time`, `data`, `power`, `pressure`, `energy`, `force`, `angle`, `frequency`, `data-rate`, `fuel`, `science`, `kitchen`, `money`, `star`, `generic`. |
+| `icon` | no | One of the [icon names](#icons). Without it, or with a name the app does not know, the converter gets the `generic` icon. |
 | `author` | no | A name, or a list of names. |
 | `base` | no | Symbol of the base unit. By default it is the first unit that has neither `factor` nor `formula`. |
 | `defaults` | no | Symbols of the two units shown when the converter is opened for the first time. |
 | `order` | no | Symbols in the order they are listed. Units left out follow in their natural order: each unit, then its prefixed variants. |
+
+## Icons
+
+The names say what an icon shows, not what it has to be used for.
+
+| Group | Names |
+|---|---|
+| Quantities | `length`, `area`, `volume`, `mass`, `temperature`, `speed`, `time`, `data`, `power`, `pressure`, `energy`, `force`, `angle`, `frequency`, `data-rate`, `fuel` |
+| Science and technology | `science`, `electricity`, `light`, `sound`, `music`, `flow`, `humidity`, `weight`, `height`, `geometry`, `cube`, `shapes`, `calculator`, `percent`, `microscope`, `rocket`, `planet`, `earth`, `gear`, `tools`, `chip`, `screen`, `wireless`, `text`, `paper`, `camera`, `color` |
+| Nature and weather | `sun`, `cloud`, `snow`, `fire`, `wind`, `solar`, `leaf`, `tree`, `mountain`, `farm`, `pet`, `barrel` |
+| Travel and transport | `plane`, `car`, `charging`, `boat`, `anchor`, `train`, `bicycle`, `truck`, `map`, `compass` |
+| Sport and health | `running`, `ball`, `heart`, `pulse`, `medicine`, `syringe`, `blood`, `baby`, `eye`, `person`, `shoe` |
+| Home, work and money | `home`, `building`, `clothing`, `diamond`, `money`, `shopping`, `savings`, `exchange`, `work`, `school`, `book`, `game`, `calendar`, `timer`, `box` |
+| Food and drink | `kitchen`, `cooking`, `coffee`, `drink`, `glass`, `cake`, `fruit` |
+| Other | `star`, `generic` |
 
 ## Unit
 

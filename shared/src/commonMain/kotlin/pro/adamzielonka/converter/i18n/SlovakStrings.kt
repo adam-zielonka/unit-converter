@@ -112,6 +112,8 @@ object SlovakStrings : Strings {
     override val addLanguage = "Pridať jazyk"
     override val languageCodeLabel = "Kód jazyka, napr. de"
     override val icon = "Ikona"
+    override val moreIcons = "Viac ikon"
+    override val fewerIcons = "Menej ikon"
     override val units = "Jednotky"
     override val addUnit = "Pridať jednotku"
     override val unitOrder = "Poradie jednotiek"
