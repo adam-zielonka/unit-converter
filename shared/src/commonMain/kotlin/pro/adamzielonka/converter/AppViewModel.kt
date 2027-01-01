@@ -24,6 +24,7 @@ import pro.adamzielonka.converter.core.model.ConverterDefinition
 import pro.adamzielonka.converter.core.model.ConverterFormatException
 import pro.adamzielonka.converter.core.model.ConverterIssue
 import pro.adamzielonka.converter.core.model.ConverterJson
+import pro.adamzielonka.converter.core.model.ConverterText
 import pro.adamzielonka.converter.core.model.ConverterUnit
 import pro.adamzielonka.converter.core.model.LocalizedText
 import pro.adamzielonka.converter.i18n.Strings
@@ -233,9 +234,9 @@ class AppViewModel(
         return addConverter(definition.copy(name = name))
     }
 
-    /** Reads a converter file and adds it to the list; returns the name it was added under. */
+    /** Reads a converter file, JSON or YAML, and adds it to the list; returns the name it was added under. */
     fun importConverter(text: String): String {
-        val definition = ConverterJson.decode(text)
+        val definition = ConverterText.decode(text)
         addConverter(definition)
         return definition.name.get(language).ifEmpty { strings.unnamed }
     }

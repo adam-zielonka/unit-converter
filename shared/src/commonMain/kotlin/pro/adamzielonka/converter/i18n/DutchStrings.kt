@@ -112,7 +112,7 @@ object DutchStrings : Strings {
     override val defaultUnits = "Standaard getoonde eenheden"
     override val firstUnit = "Eerste eenheid"
     override val secondUnit = "Tweede eenheid"
-    override val editAsJson = "Bewerken als JSON"
+    override fun editAs(format: String) = "Bewerken als ${format}"
     override val apply = "Toepassen"
     override val discardChangesTitle = "Wijzigingen verwerpen?"
     override val discardChangesText = "Je wijzigingen in deze omrekenaar zijn nog niet opgeslagen."

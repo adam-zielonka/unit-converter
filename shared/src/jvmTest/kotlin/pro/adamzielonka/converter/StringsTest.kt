@@ -62,6 +62,9 @@ class StringsTest {
             )) {
                 assertTrue("12.5" in text, "$code: $text")
             }
+            for (format in pro.adamzielonka.converter.core.model.TextFormat.entries) {
+                assertTrue(format.label in strings.editAs(format.label), "$code: ${strings.editAs(format.label)}")
+            }
             assertTrue("mi" in strings.factorLabel("mi", "km") && "km" in strings.factorLabel("mi", "km"), code)
             assertTrue("°F" in strings.formulaHint("°F", "°C") && "°C" in strings.formulaHint("°F", "°C"), code)
             assertTrue("{prefix}" in strings.prefixPlaceholderHint, code)

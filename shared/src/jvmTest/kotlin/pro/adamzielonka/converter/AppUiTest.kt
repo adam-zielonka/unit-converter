@@ -25,6 +25,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.runDesktopComposeUiTest
+import pro.adamzielonka.converter.core.model.TextFormat
 import pro.adamzielonka.converter.i18n.Strings
 import pro.adamzielonka.converter.platform.KeyValueStore
 import pro.adamzielonka.converter.platform.MemoryStore
@@ -447,23 +448,91 @@ class AppUiTest {
         assertEquals(pro.adamzielonka.converter.core.library.EntryKind.BuiltIn, viewModel.library["temperature"]!!.kind)
     }
 
+    private fun ComposeUiTest.editedText(): String =
+        onNodeWithTag("json").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text
+
     @Test
     fun aConverterIsEditedAsJson() = app { viewModel ->
         openFromMenu("nav-library")
         onNodeWithTag("new-converter").performClick()
         waitForIdle()
-        onNodeWithTag("edit-json").performClick()
+        onNodeWithTag("edit-json").assertContentDescriptionEquals("Edit as JSON").performClick()
+        onNodeWithText("Edit as JSON").assertExists()
+        onNodeWithTag("format-Json").assertIsSelected()
         onNodeWithTag("json").performTextReplacement("{ not json")
         onNodeWithTag("dialog-confirm").performClick()
-        onNodeWithText("This file is not a converter.").assertExists()
+        onNodeWithTag("text-error", useUnmergedTree = true).assertTextContains("This file is not a converter.", substring = true)
+        onNodeWithTag("text-error", useUnmergedTree = true).assertTextContains("Unexpected JSON token", substring = true)
         onNodeWithTag("json").performTextReplacement(
             """{ "format": 2, "name": "Bytes", "units": [ { "symbol": "B", "name": "byte", "prefixes": ["k", "Ki"] } ] }""",
         )
+        onNodeWithTag("text-error", useUnmergedTree = true).assertDoesNotExist()
         onNodeWithTag("dialog-confirm").performClick()
         onNodeWithTag("save").assertIsEnabled().performClick()
         waitForIdle()
         val bytes = assertNotNull(viewModel.library.entries.firstOrNull { it.converter.name.get("en") == "Bytes" })
         assertEquals(listOf("B", "kB", "KiB"), bytes.converter.units.map { it.symbol })
+    }
+
+    @Test
+    fun theTextOfAConverterSwitchesBetweenJsonAndYaml() = app { viewModel ->
+        openFromMenu("nav-library")
+        onNodeWithTag("new-converter").performClick()
+        waitForIdle()
+        onNodeWithTag("edit-json").performClick()
+
+        // Text that cannot be read stays as it is, with the reason.
+        onNodeWithTag("json").performTextReplacement("{ \"format\": 2, ")
+        onNodeWithTag("format-Yaml").performClick()
+        onNodeWithTag("format-Json").assertIsSelected()
+        onNodeWithTag("text-error", useUnmergedTree = true).assertTextContains("This file is not a converter.", substring = true)
+        assertEquals("{ \"format\": 2, ", editedText())
+
+        onNodeWithTag("json").performTextReplacement(
+            """{ "format": 2, "name": "Bytes", "units": [ { "symbol": "B", "name": "byte", "prefixes": ["k", "Ki"] } ] }""",
+        )
+        onNodeWithTag("format-Yaml").performClick()
+        onNodeWithTag("format-Yaml").assertIsSelected()
+        onNodeWithText("Edit as YAML").assertExists()
+        onNodeWithTag("text-error", useUnmergedTree = true).assertDoesNotExist()
+        assertEquals("format: 2\nname: Bytes\nunits:\n  - symbol: B\n    name: byte\n    prefixes: [k, Ki]\n", editedText())
+        assertEquals(TextFormat.Yaml, viewModel.settings.textFormat)
+
+        // A mistake in YAML is reported with its line, and the way back to JSON keeps what was typed.
+        onNodeWithTag("json").performTextReplacement("format: 2\nname: Bytes\nname: Bits\n")
+        onNodeWithTag("dialog-confirm").performClick()
+        onNodeWithTag("text-error", useUnmergedTree = true).assertTextContains("Line 3: Duplicate key 'name'", substring = true)
+        onNodeWithTag("json").performTextReplacement(
+            "# Sizes of files.\nformat: 2\nname: Bytes\nunits:\n  - symbol: B\n    name: byte\n    prefixes: [k, M]\n  - {symbol: bit, name: bit, factor: 1/8}\n",
+        )
+        onNodeWithTag("format-Json").performClick()
+        onNodeWithText("Edit as JSON").assertExists()
+        assertTrue("\"factor\": \"1/8\"" in editedText(), editedText())
+        onNodeWithTag("format-Yaml").performClick()
+        onNodeWithTag("dialog-confirm").performClick()
+        onNodeWithTag("save").assertIsEnabled().performClick()
+        waitForIdle()
+        val bytes = assertNotNull(viewModel.library.entries.firstOrNull { it.converter.name.get("en") == "Bytes" })
+        assertEquals(listOf("B", "kB", "MB", "bit"), bytes.converter.units.map { it.symbol })
+
+        // The notation is remembered for the next converter.
+        viewModel.editConverter(bytes.id)
+        waitForIdle()
+        onNodeWithTag("edit-json").assertContentDescriptionEquals("Edit as YAML").performClick()
+        onNodeWithTag("format-Yaml").assertIsSelected()
+        assertTrue(editedText().startsWith("format: 2\nname:\n  en: Bytes\nunits:\n  - symbol: B\n"), editedText())
+    }
+
+    @Test
+    fun aYamlFileIsImported() = app { viewModel ->
+        val name = viewModel.importConverter("# Typography\nformat: 2\nname: {en: Typography}\nunits:\n  - {symbol: pt, name: point}\n  - {symbol: pc, name: pica, factor: 12}\n")
+        assertEquals("Typography", name)
+        val entry = assertNotNull(viewModel.library.entries.firstOrNull { it.converter.name.get("en") == "Typography" })
+        assertEquals(listOf("pt", "pc"), entry.converter.units.map { it.symbol })
+        // Files are still written as JSON.
+        val (file, text) = assertNotNull(viewModel.exportConverter(entry.id))
+        assertEquals("typography.json", file)
+        assertEquals(entry.converter.definition, pro.adamzielonka.converter.core.model.ConverterJson.decode(text))
     }
 
     @Test

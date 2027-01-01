@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs the app on the connected device or emulator, starts it and checks that it works:
-# the first screen is shown, a conversion gives the right result, the state survives a restart
-# and nothing crashed.
+# the first screen is shown, a conversion gives the right result, a converter can be shown as YAML,
+# the state survives a restart and nothing crashed.
 #
 #   tools/smoke-test.sh <directory with the APK> [directory with a previous version's APK]
 #
@@ -136,6 +136,18 @@ screen units
 tap 'Meter'
 expect "$thousand"
 screen result
+no_crash
+
+# The editor rewrites the converter as YAML: the YAML reader and writer work on this device too.
+# The title changes only after the text was read as JSON and written as YAML.
+tap 'Edit this converter'
+expect 'Edit as JSON'
+tap 'Edit as JSON'
+expect 'YAML'
+tap 'YAML'
+expect 'Edit as YAML'
+screen yaml
+tap 'Cancel'
 no_crash
 
 # The app must come back with the same state after being stopped.

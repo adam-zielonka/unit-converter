@@ -112,7 +112,7 @@ object KoreanStrings : Strings {
     override val defaultUnits = "처음에 표시할 단위"
     override val firstUnit = "첫 번째 단위"
     override val secondUnit = "두 번째 단위"
-    override val editAsJson = "JSON으로 편집"
+    override fun editAs(format: String) = "${format} 형식으로 편집"
     override val apply = "적용"
     override val discardChangesTitle = "변경사항을 버릴까요?"
     override val discardChangesText = "이 변환기의 변경사항이 아직 저장되지 않았습니다."

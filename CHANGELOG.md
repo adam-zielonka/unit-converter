@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0-beta.4 - 2027-01-01
+
+- The text of a converter is shown with colored syntax: keys, texts, numbers and comments are told apart at a glance.
+- **Edit as JSON** has a switch to YAML. Switching rewrites the text in the other notation, and the app remembers which one you use. See [YAML](docs/converter-format.md#yaml).
+- **Import from file** reads YAML files too. Files are still exported as JSON.
+- A mistake in the text is reported with what the reader found, including the line in YAML.
+- The keyboard no longer corrects words or capitalizes letters while the text of a converter is typed.
+
 ## 2.0.0-beta.3 - 2027-01-01
 
 - 79 more icons for your own converters, 100 in all: electricity, light, sound, weather, travel, sport, health, money, food and more. The names are listed in [the file format](docs/converter-format.md#icons).

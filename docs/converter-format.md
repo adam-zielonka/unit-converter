@@ -2,10 +2,13 @@
 
 A converter is one JSON file: a name and a list of units. Every unit says how it relates to
 the *base unit* of the converter, and the app derives every other conversion from that.
+The same file can be written as [YAML](#yaml).
 
 You rarely need to write such a file by hand. The editor in the app (**Manage converters**)
-creates and changes converters, and **Edit as JSON** shows the file behind the form.
-Files are exchanged with **Import from file** and **Export to file**.
+creates and changes converters, and **Edit as JSON** shows the file behind the form, with its
+syntax colored; a switch there rewrites it as YAML and back.
+Files are exchanged with **Import from file**, which reads both notations, and **Export to file**,
+which writes JSON.
 
 The converters shipped with the app are in [`converters/`](../converters) and are good examples.
 
@@ -135,6 +138,48 @@ renames the prefix on this unit, in the languages it lists. Spanish needs it for
 ```json
 { "symbol": "m", "name": { "en": "meter", "es": "metro" }, "prefixes": [{ "symbol": "k", "name": { "es": "kiló" } }] }
 ```
+
+## YAML
+
+YAML holds the same properties with less punctuation. The example from the top of this page:
+
+```yaml
+format: 2
+name:
+  en: Length
+  pl: Długość
+icon: length
+defaults: [km, mi]
+units:
+  # The unit without a factor is the base unit.
+  - symbol: m
+    name:
+      en: '{prefix}meter'
+      pl: '{prefix}metr'
+    prefixes: [k, c, m]
+  - symbol: in
+    name:
+      en: inch
+      pl: cal
+    factor: 0.0254
+  - symbol: ft
+    name:
+      en: foot
+      pl: stopa
+    factor: 12 * 0.0254
+  - symbol: mi
+    name:
+      en: mile
+      pl: mila
+    factor: 1609.344
+```
+
+- The app reads YAML 1.2: comments, quoted and plain texts, `|` and `>` blocks, anchors with aliases and `<<`.
+  A file holds one document, keys are texts and are not repeated, and tags other than the standard ones are rejected.
+- Quote a text that YAML would read as something else: `'1000'`, `'true'`, `'null'`, and a text that
+  starts with a character YAML uses itself, such as `'{prefix}meter'`, `'%'` or `'- x'`. The app adds these quotes when it writes YAML.
+- Numbers keep the digits they are written with, as in JSON.
+- Switching between JSON and YAML in the editor keeps properties the app does not know, but not comments.
 
 ## Texts
 

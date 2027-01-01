@@ -128,7 +128,7 @@ object UkrainianStrings : Strings {
     override val defaultUnits = "Одиниці, які показуються спочатку"
     override val firstUnit = "Перша одиниця"
     override val secondUnit = "Друга одиниця"
-    override val editAsJson = "Редагувати як JSON"
+    override fun editAs(format: String) = "Редагувати як ${format}"
     override val apply = "Застосувати"
     override val discardChangesTitle = "Відхилити зміни?"
     override val discardChangesText = "Зміни в цьому конвертері ще не збережено."

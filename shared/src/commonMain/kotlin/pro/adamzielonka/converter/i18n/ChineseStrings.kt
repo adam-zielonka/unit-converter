@@ -112,7 +112,7 @@ object ChineseStrings : Strings {
     override val defaultUnits = "默认显示的单位"
     override val firstUnit = "第一个单位"
     override val secondUnit = "第二个单位"
-    override val editAsJson = "以 JSON 格式编辑"
+    override fun editAs(format: String) = "以 ${format} 格式编辑"
     override val apply = "应用"
     override val discardChangesTitle = "要放弃更改吗？"
     override val discardChangesText = "对此换算器所做的更改尚未保存。"

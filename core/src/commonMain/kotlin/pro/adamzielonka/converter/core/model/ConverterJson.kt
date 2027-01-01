@@ -9,7 +9,7 @@ import pro.adamzielonka.converter.core.legacy.LegacyConverter
 
 /** Why a file could not be read as a converter. */
 sealed interface ConverterFileError {
-    /** The text is not JSON, or its structure is not a converter. */
+    /** The text is neither JSON nor YAML, or its structure is not a converter. [detail] is in English. */
     data class NotAConverter(val detail: String) : ConverterFileError
 
     /** The file was written by a newer version of the app. */
@@ -38,13 +38,20 @@ object ConverterJson {
         json.encodeToString(ConverterDefinition.serializer(), definition)
 
     /**
-     * Reads a converter file in the current format or in the format of Unit Converter 1.x,
-     * and checks that it can actually be used.
+     * Reads a JSON converter file in the current format or in the format of Unit Converter 1.x,
+     * and checks that it can actually be used. [ConverterText.decode] also reads YAML.
      *
      * @throws ConverterFileException with the reason the file was rejected.
      */
-    fun decode(text: String): ConverterDefinition {
-        val definition = decodeUnchecked(text)
+    fun decode(text: String): ConverterDefinition = checked(decodeUnchecked(text))
+
+    /** Like [decode], but without validating units and formulas. */
+    fun decodeUnchecked(text: String): ConverterDefinition {
+        checkLength(text)
+        return decodeRoot(parseRoot(text))
+    }
+
+    internal fun checked(definition: ConverterDefinition): ConverterDefinition {
         try {
             Converter.of(definition)
         } catch (exception: ConverterFormatException) {
@@ -53,15 +60,19 @@ object ConverterJson {
         return definition
     }
 
-    /** Like [decode], but without validating units and formulas. */
-    fun decodeUnchecked(text: String): ConverterDefinition {
+    internal fun checkLength(text: String) {
         if (text.length > MAX_FILE_LENGTH) throw notAConverter("File is too large")
-        val root: JsonElement = try {
-            json.parseToJsonElement(text.removePrefix("\uFEFF"))
-        } catch (exception: SerializationException) {
-            throw notAConverter(exception.message.orEmpty().lineSequence().first())
-        }
-        if (root !is JsonObject) throw notAConverter("Expected a JSON object")
+    }
+
+    internal fun parseRoot(text: String): JsonElement = try {
+        json.parseToJsonElement(text.removePrefix("\uFEFF"))
+    } catch (exception: SerializationException) {
+        throw notAConverter(exception.message.orEmpty().lineSequence().first())
+    }
+
+    /** Turns what a file holds, read from JSON or from YAML, into a definition. */
+    internal fun decodeRoot(root: JsonElement): ConverterDefinition {
+        if (root !is JsonObject) throw notAConverter("Expected an object with the properties of a converter")
         if (LegacyConverter.isLegacy(root)) return LegacyConverter.toDefinition(LegacyConverter.parse(root))
 
         val definition = try {

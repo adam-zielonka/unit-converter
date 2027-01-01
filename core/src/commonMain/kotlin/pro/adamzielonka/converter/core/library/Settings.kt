@@ -2,6 +2,7 @@ package pro.adamzielonka.converter.core.library
 
 import kotlinx.serialization.Serializable
 import pro.adamzielonka.converter.core.format.NumberFormat
+import pro.adamzielonka.converter.core.model.TextFormat
 
 @Serializable
 enum class ThemeMode { System, Light, Dark }
@@ -24,6 +25,8 @@ data class Settings(
     val decimalSeparator: DecimalSeparator = DecimalSeparator.System,
     val significantDigits: Int = NumberFormat.DEFAULT_SIGNIFICANT_DIGITS,
     val groupDigits: Boolean = true,
+    /** The notation the editor shows a converter in when it is edited as text. */
+    val textFormat: TextFormat = TextFormat.Json,
 ) {
     fun numberFormat(systemSeparator: Char): NumberFormat = NumberFormat(
         significantDigits = significantDigits.coerceIn(1, 30),

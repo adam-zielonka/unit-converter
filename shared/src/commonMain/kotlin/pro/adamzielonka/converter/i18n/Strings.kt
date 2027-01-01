@@ -111,7 +111,8 @@ interface Strings {
     val defaultUnits: String
     val firstUnit: String
     val secondUnit: String
-    val editAsJson: String
+    /** [format] is the name of a notation, such as JSON. */
+    fun editAs(format: String): String
     val apply: String
     val discardChangesTitle: String
     val discardChangesText: String
