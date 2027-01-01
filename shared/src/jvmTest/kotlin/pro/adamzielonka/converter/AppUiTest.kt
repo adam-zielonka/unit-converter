@@ -169,12 +169,26 @@ class AppUiTest {
     }
 
     @Test
-    fun aValueWithoutAMeaningIsReportedInsteadOfANumber() = app {
+    fun aDivisionByZeroIsShownAsInfinity() = app {
         openFromMenu("nav-fuel")
-        // 0 l/100 km would be infinitely many miles per gallon.
-        bottom().assertTextEquals("Not defined")
+        // 0 l/100 km is infinitely many miles per gallon.
+        bottom().assertTextEquals("∞")
+        bottom().assertContentDescriptionEquals("Infinity")
         press("8")
         bottom().assertTextEquals("29.40182292")
+
+        // The other way round: the result becomes the typed value, and no miles per gallon is endless fuel.
+        press("backspace")
+        onNodeWithTag("card-bottom").performClick()
+        top().assertTextEquals("∞")
+    }
+
+    @Test
+    fun theListOfAllUnitsShowsInfinityToo() = app {
+        openFromMenu("nav-fuel")
+        onNodeWithTag("all-units").performClick()
+        onNodeWithTag("result-l/100km").assertTextContains("0")
+        onNodeWithTag("result-km/l").assertTextContains("∞")
     }
 
     @Test

@@ -31,7 +31,7 @@ object JapaneseStrings : Strings {
     override val swapUnits = "単位を入れ替える"
     override val copyResult = "結果をコピー"
     override fun copied(text: String) = "${text} をコピーしました"
-    override val undefinedResult = "未定義"
+    override val infinity = "無限大"
     override val approximately = "約"
     override val keyBackspace = "最後の桁を削除"
     override val keyClear = "クリア"

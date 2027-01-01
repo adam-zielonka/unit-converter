@@ -31,7 +31,7 @@ object PolishStrings : Strings {
     override val swapUnits = "Zamień jednostki"
     override val copyResult = "Kopiuj wynik"
     override fun copied(text: String) = "Skopiowano $text"
-    override val undefinedResult = "Nieokreślone"
+    override val infinity = "Nieskończoność"
     override val approximately = "w przybliżeniu"
     override val keyBackspace = "Usuń ostatnią cyfrę"
     override val keyClear = "Wyczyść"

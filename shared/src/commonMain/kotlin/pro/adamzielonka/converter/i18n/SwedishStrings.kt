@@ -31,7 +31,7 @@ object SwedishStrings : Strings {
     override val swapUnits = "Byt plats på enheterna"
     override val copyResult = "Kopiera resultatet"
     override fun copied(text: String) = "Kopierade ${text}"
-    override val undefinedResult = "Inte definierat"
+    override val infinity = "Oändligt"
     override val approximately = "ungefär"
     override val keyBackspace = "Radera sista siffran"
     override val keyClear = "Rensa"

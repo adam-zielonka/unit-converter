@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -45,6 +46,7 @@ import pro.adamzielonka.converter.AppViewModel
 import pro.adamzielonka.converter.Conversion
 import pro.adamzielonka.converter.core.model.ConverterUnit
 import pro.adamzielonka.converter.i18n.LocalStrings
+import pro.adamzielonka.converter.ui.components.INFINITY
 import pro.adamzielonka.converter.ui.components.numberText
 import pro.adamzielonka.converter.ui.icons.AppIcons
 
@@ -138,7 +140,7 @@ fun AllUnitsList(viewModel: AppViewModel, conversion: Conversion, title: Boolean
                 language = viewModel.language,
                 selected = unit.symbol == conversion.output.symbol,
                 trailing = when {
-                    result == null -> strings.undefinedResult
+                    result == null -> INFINITY
                     result.exact -> result.text
                     else -> "≈ ${result.text}"
                 },
@@ -162,6 +164,7 @@ private fun UnitRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val infinity = LocalStrings.current.infinity
     val name = unit.name.label(language)
     val content = if (selected) colors.onSecondaryContainer else colors.onSurface
     Row(
@@ -191,7 +194,14 @@ private fun UnitRow(
         if (trailing != null) {
             // A value can be long, so it gets a line of its own above the name of the unit.
             Column(Modifier.weight(1f)) {
-                Text(numberText(trailing), style = MaterialTheme.typography.titleMedium, color = content, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    numberText(trailing),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = content,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { if (trailing == INFINITY) contentDescription = infinity },
+                )
                 Text(
                     name,
                     style = MaterialTheme.typography.bodyMedium,

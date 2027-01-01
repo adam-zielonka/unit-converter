@@ -31,7 +31,7 @@ object ChineseStrings : Strings {
     override val swapUnits = "交换单位"
     override val copyResult = "复制结果"
     override fun copied(text: String) = "已复制 ${text}"
-    override val undefinedResult = "未定义"
+    override val infinity = "无穷大"
     override val approximately = "约"
     override val keyBackspace = "删除最后一位"
     override val keyClear = "清除"

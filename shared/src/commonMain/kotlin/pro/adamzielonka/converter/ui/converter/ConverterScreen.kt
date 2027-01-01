@@ -87,6 +87,7 @@ import pro.adamzielonka.converter.i18n.LocalStrings
 import pro.adamzielonka.converter.platform.PlatformBackHandler
 import pro.adamzielonka.converter.platform.plainTextClipEntry
 import pro.adamzielonka.converter.ui.components.AppIconButton
+import pro.adamzielonka.converter.ui.components.INFINITY
 import pro.adamzielonka.converter.ui.components.LocalSnackbar
 import pro.adamzielonka.converter.ui.components.WIDE_LAYOUT
 import pro.adamzielonka.converter.ui.components.numberText
@@ -354,7 +355,7 @@ private fun Values(
                 ValueCard(
                     tag = if (top) "top" else "bottom",
                     unit = if (top) conversion.top else conversion.bottom,
-                    text = if (isInput) conversion.inputText else conversion.result?.text ?: strings.undefinedResult,
+                    text = if (isInput) conversion.inputText else conversion.result?.text ?: INFINITY,
                     approximate = !isInput && conversion.result?.exact == false,
                     isInput = isInput,
                     compact = compact,
@@ -436,7 +437,10 @@ private fun ValueCard(
                     maxLines = 1,
                     softWrap = false,
                     autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = if (compact) 36.sp else 48.sp, stepSize = 2.sp),
-                    modifier = Modifier.weight(1f, fill = false).testTag("value-$tag"),
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .testTag("value-$tag")
+                        .semantics { if (text == INFINITY) contentDescription = strings.infinity },
                 )
                 Text(
                     unit.symbol,

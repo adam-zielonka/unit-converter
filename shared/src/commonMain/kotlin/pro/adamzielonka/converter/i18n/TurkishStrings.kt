@@ -31,7 +31,7 @@ object TurkishStrings : Strings {
     override val swapUnits = "Birimlerin yerini değiştir"
     override val copyResult = "Sonucu kopyala"
     override fun copied(text: String) = "${text} kopyalandı"
-    override val undefinedResult = "Tanımsız"
+    override val infinity = "Sonsuz"
     override val approximately = "yaklaşık"
     override val keyBackspace = "Son rakamı sil"
     override val keyClear = "Temizle"

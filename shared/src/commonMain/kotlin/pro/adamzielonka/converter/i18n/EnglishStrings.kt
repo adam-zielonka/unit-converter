@@ -31,7 +31,7 @@ object EnglishStrings : Strings {
     override val swapUnits = "Swap units"
     override val copyResult = "Copy result"
     override fun copied(text: String) = "Copied $text"
-    override val undefinedResult = "Not defined"
+    override val infinity = "Infinity"
     override val approximately = "approximately"
     override val keyBackspace = "Delete last digit"
     override val keyClear = "Clear"

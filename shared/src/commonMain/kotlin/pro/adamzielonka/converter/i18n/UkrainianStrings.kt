@@ -31,7 +31,7 @@ object UkrainianStrings : Strings {
     override val swapUnits = "Поміняти одиниці місцями"
     override val copyResult = "Копіювати результат"
     override fun copied(text: String) = "Скопійовано: ${text}"
-    override val undefinedResult = "Не визначено"
+    override val infinity = "Нескінченність"
     override val approximately = "приблизно"
     override val keyBackspace = "Видалити останню цифру"
     override val keyClear = "Очистити"
